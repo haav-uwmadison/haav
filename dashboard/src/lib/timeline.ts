@@ -4,7 +4,6 @@
 // `key: "string"` pairs.
 
 export const TIMELINE: readonly { when: string; date: string; label: string; detail?: string }[] = [
-  { when: "Nov 4", date: "2026-11-04", label: "Hull design frozen" },
   {
     when: "Nov 11",
     date: "2026-11-11",
@@ -23,6 +22,7 @@ export const TIMELINE: readonly { when: string; date: string; label: string; det
     date: "2026-11-30",
     label: "Build the hull, composite parts and any custom-milled parts",
   },
+  { when: "Dec 10", date: "2026-12-10", label: "Hull design frozen" },
   {
     when: "Jan 18",
     date: "2027-01-18",
@@ -40,8 +40,6 @@ export const TIMELINE: readonly { when: string; date: string; label: string; det
     when: "Feb 10",
     date: "2027-02-10",
     label: "First nautical mile",
-    detail:
-      "It's the first time everything is powered on in the hull, with the first motor and propeller spin in the air and the first propulsion and navigation test commanded by the autonomous pipeline.",
   },
   {
     when: "Feb 11–24",

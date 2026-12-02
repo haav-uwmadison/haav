@@ -17,7 +17,7 @@ export default function NotFound() {
         href="/join"
         className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-zinc-300 px-5 text-sm font-medium hover:border-emerald-600 hover:text-emerald-700 sm:w-auto dark:border-zinc-700 dark:hover:text-emerald-400"
       >
-        Become a member
+        Join the team
       </Link>
       </div>
     </main>

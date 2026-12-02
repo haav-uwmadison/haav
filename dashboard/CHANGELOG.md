@@ -3,6 +3,24 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.5 — 2026-12-02
+
+New hero image at the top of the home page (and the handout): the current hull in CAD with the bulkheads and internals laid out.
+New "Hull simulation" section on the home page with the OpenFOAM speed-ramp video (`public/cfd/`, converted to H.264 MP4
+with a poster frame so it plays in every browser). Andrew Wolf is added to the team as Software lead. The hull design freeze moves to Dec 10 and now sits after the mechanical and electrical freeze on the
+timeline. Empty draft for this week's newsletter in `newsletters/2026-12-02/`.
+
+The hull simulation section now calls out that the video shows porpoising.
+
+Removed the description under the "First nautical mile" milestone on the timeline.
+
+Patrick Grunklee's bio drops "Was a" before his Northrop Grumman internship.
+
+New newsletter template, `newsletters/_template/`: the usual sections (headline, this week, progress, team news, sponsors,
+asks, upcoming dates, sign-off) with `TODO` where the text goes. Copy it to start a newsletter.
+
+Removed the "Basic Spec" section (the spec chips) from the home page. "Become a member" now reads "Join the team" on the home page, the join page, its metadata and the 404 page.
+
 ## 0.8.4 — 2026-11-14
 
 Home page: new "Progress" section with five photos (the model boat floating, the build, and CAD of the hull session, top

@@ -80,8 +80,8 @@ export default function Page() {
           <Image
             src="/haav-hull.webp"
             alt="CAD rendering of the Haav hull"
-            width={1202}
-            height={1008}
+            width={1251}
+            height={1169}
             className="ml-auto h-auto w-[1.9in] -rotate-3 mix-blend-multiply"
           />
         </section>

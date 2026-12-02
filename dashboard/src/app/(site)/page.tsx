@@ -26,15 +26,15 @@ export default function Page() {
         <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-700">
           <Image
             src="/haav-hull.webp"
-            alt="CAD rendering of the Haav hull, hybrid planing hull"
-            width={1202}
-            height={1008}
+            alt="CAD model of the Haav hull seen from above, showing the bulkheads, electronics and enclosure inside"
+            width={1251}
+            height={1169}
             priority
             sizes="(min-width: 672px) 624px, calc(100vw - 3rem)"
             className="mx-auto h-auto max-h-[24rem] w-full object-contain"
           />
         </div>
-        <figcaption className="mt-2 text-sm text-zinc-500">Our current hull design.</figcaption>
+        <figcaption className="mt-2 text-sm text-zinc-500">Our current hull design, with the internals laid out.</figcaption>
         </figure>
         <p className="mt-10 text-xl leading-relaxed">
           We are a student team building an autonomous boat from the ground up at UW-Madison.
@@ -55,7 +55,7 @@ export default function Page() {
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/join" className={`${cta} bg-zinc-900 text-white hover:bg-emerald-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400`}>
-            Become a member
+            Join the team
           </Link>
           <Link href="/#contact" className={`${cta} border border-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-700 dark:hover:text-emerald-400`}>
             Sponsor the build
@@ -68,22 +68,42 @@ export default function Page() {
         <SponsorList sponsors={SPONSORS} />
       </section>
 
-      <section id="boat" className={section}>
-        <h2 className={h2}>Basic Spec</h2>
-        <p className={prose}>
-          A 4-6 foot composite hull. Autonomy using GPS, IMU and LIDAR.
-        </p>
-        <ul aria-label="Key specs" className="mt-6 flex flex-wrap gap-2 font-mono text-sm">
-          {["4–6 ft composite hull", "GPS", "IMU", "LIDAR", "30 lb payload", "2 mile course"].map((t) => (
-            <li key={t} className="rounded-full border border-zinc-200 px-3 py-1 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">{t}</li>
-          ))}
-        </ul>
-      </section>
-
       <section id="progress" className={section}>
         <h2 className={h2}>Progress</h2>
         <p className={prose}>Our model boat floats, and the full design is taking shape in CAD.</p>
         <ProgressGallery photos={PROGRESS} />
+      </section>
+
+      <section id="cfd" className={section}>
+        <h2 className={h2}>Hull simulation</h2>
+        <p className={prose}>
+          We simulate the hull in OpenFOAM before we build it. This run ramps the speed up to 30 mph and shows how the
+          hull trims and what it does to the water.
+        </p>
+        <p className="mt-5 rounded-lg border border-emerald-600/40 bg-emerald-50 p-4 leading-relaxed text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
+          <strong className="font-semibold">It shows porpoising:</strong> the hull rocking nose up and down as it speeds up.
+          Seeing it in simulation lets us catch it before anything is built.
+        </p>
+        <figure className="mt-6">
+          <video
+            controls
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/cfd/hull-speed-ramp-poster.jpg"
+            width={1280}
+            height={720}
+            className="h-auto w-full rounded-lg border border-zinc-200 bg-white dark:border-zinc-700"
+          >
+            <source src="/cfd/hull-speed-ramp.mp4" type="video/mp4" />
+            Your browser can&rsquo;t play this video. <a href="/cfd/hull-speed-ramp.mp4">Download it</a>.
+          </video>
+          <figcaption className="mt-2 text-sm text-zinc-500">
+            OpenFOAM simulation of the hull as its speed ramps up, showing porpoising. Color on the water is surface height (mm); color on the hull is
+            pressure (kPa).
+          </figcaption>
+        </figure>
       </section>
 
       <section id="groups" className={section}>
@@ -99,7 +119,7 @@ export default function Page() {
         <p className={prose}>
           Want to work on one of these?{" "}
           <Link href="/join" className="text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400">
-            Become a member
+            Join the team
           </Link>
           .
         </p>
