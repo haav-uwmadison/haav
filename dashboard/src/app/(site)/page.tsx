@@ -80,6 +80,10 @@ export default function Page() {
           We simulate the hull in OpenFOAM before we build it. This run ramps the speed up to 30 mph and shows how the
           hull trims and what it does to the water.
         </p>
+        <p className="mt-5 rounded-lg border border-emerald-600/40 bg-emerald-50 p-4 leading-relaxed text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
+          <strong className="font-semibold">It shows porpoising:</strong> the hull rocking nose up and down as it speeds up.
+          Seeing it in simulation lets us catch it before anything is built.
+        </p>
         <figure className="mt-6">
           <video
             controls
@@ -96,7 +100,7 @@ export default function Page() {
             Your browser can&rsquo;t play this video. <a href="/cfd/hull-speed-ramp.mp4">Download it</a>.
           </video>
           <figcaption className="mt-2 text-sm text-zinc-500">
-            OpenFOAM simulation of the hull as its speed ramps up. Color on the water is surface height (mm); color on the hull is
+            OpenFOAM simulation of the hull as its speed ramps up, showing porpoising. Color on the water is surface height (mm); color on the hull is
             pressure (kPa).
           </figcaption>
         </figure>
