@@ -55,7 +55,7 @@ export default function Page() {
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/join" className={`${cta} bg-zinc-900 text-white hover:bg-emerald-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400`}>
-            Become a member
+            Join the team
           </Link>
           <Link href="/#contact" className={`${cta} border border-zinc-300 hover:border-emerald-600 hover:text-emerald-700 dark:border-zinc-700 dark:hover:text-emerald-400`}>
             Sponsor the build
@@ -115,7 +115,7 @@ export default function Page() {
         <p className={prose}>
           Want to work on one of these?{" "}
           <Link href="/join" className="text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400">
-            Become a member
+            Join the team
           </Link>
           .
         </p>
