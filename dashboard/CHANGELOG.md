@@ -13,6 +13,8 @@ timeline. Empty draft for this week's newsletter in `newsletters/2026-12-02/`.
 
 The hull simulation section now calls out that the video shows porpoising.
 
+Removed the description under the "First nautical mile" milestone on the timeline.
+
 Removed the "Basic Spec" section (the spec chips) from the home page. "Become a member" now reads "Join the team" on the home page, the join page, its metadata and the 404 page.
 
 ## 0.8.4 — 2026-11-14
