@@ -12,7 +12,7 @@ export const TEAM = [
     name: "Patrick Grunklee",
     linkedin: "https://www.linkedin.com/in/patrickgrunklee/",
     role: "Hull and optimization lead",
-    bio: "An industrial engineering major with experience in optimization, composites and DFM. Was a manufacturing engineer intern at Northrop Grumman, working in solid rocket motor composites manufacturing. Also has supply chain experience at John Deere, working on DFM and cost-optimal material selection for agricultural equipment.",
+    bio: "An industrial engineering major with experience in optimization, composites and DFM. Manufacturing engineer intern at Northrop Grumman, working in solid rocket motor composites manufacturing. Also has supply chain experience at John Deere, working on DFM and cost-optimal material selection for agricultural equipment.",
   },
   {
     name: "Will Hennen",
