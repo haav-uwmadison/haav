@@ -34,8 +34,7 @@ export const TEAM = [
   {
     name: "Andrew Wolf",
     role: "Software lead",
-    // TODO: replace with Andrew's bio (two or three sentences, like the others) and add his `linkedin` if he has one.
-    bio: "Leads the software group, which plans the boat's route from its GPS, IMU and LIDAR.",
+    bio: "Leads the software group. Background in defense tech.",
   },
 ] as const;
 

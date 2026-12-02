@@ -7,8 +7,7 @@ are kept — this folder versions independently of `cad/`, `optimization/`, and 
 
 New hero image at the top of the home page (and the handout): the current hull in CAD with the bulkheads and internals laid out.
 New "Hull simulation" section on the home page with the OpenFOAM speed-ramp video (`public/cfd/`, converted to H.264 MP4
-with a poster frame so it plays in every browser). Andrew Wolf is added to the team as Software lead (his bio is still a
-placeholder). The hull design freeze moves to Dec 10 and now sits after the mechanical and electrical freeze on the
+with a poster frame so it plays in every browser). Andrew Wolf is added to the team as Software lead. The hull design freeze moves to Dec 10 and now sits after the mechanical and electrical freeze on the
 timeline. Empty draft for this week's newsletter in `newsletters/2026-12-02/`.
 
 The hull simulation section now calls out that the video shows porpoising.
