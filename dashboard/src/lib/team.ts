@@ -31,6 +31,12 @@ export const TEAM = [
     role: "Structural and mechanical lead",
     bio: "A mechanical engineering student and a member of the Baja SAE front suspension team. There, Peyton designed and analyzed the upper and lower control arms in SolidWorks, and machines and welds competition parts (lathe, CNC mill, MIG/TIG).",
   },
+  {
+    name: "Andrew Wolf",
+    role: "Software lead",
+    // TODO: replace with Andrew's bio (two or three sentences, like the others) and add his `linkedin` if he has one.
+    bio: "Leads the software group, which plans the boat's route from its GPS, IMU and LIDAR.",
+  },
 ] as const;
 
 export const ADVISORS = [

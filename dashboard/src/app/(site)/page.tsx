@@ -26,15 +26,15 @@ export default function Page() {
         <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-700">
           <Image
             src="/haav-hull.webp"
-            alt="CAD rendering of the Haav hull, hybrid planing hull"
-            width={1202}
-            height={1008}
+            alt="CAD model of the Haav hull seen from above, showing the bulkheads, electronics and enclosure inside"
+            width={1251}
+            height={1169}
             priority
             sizes="(min-width: 672px) 624px, calc(100vw - 3rem)"
             className="mx-auto h-auto max-h-[24rem] w-full object-contain"
           />
         </div>
-        <figcaption className="mt-2 text-sm text-zinc-500">Our current hull design.</figcaption>
+        <figcaption className="mt-2 text-sm text-zinc-500">Our current hull design, with the internals laid out.</figcaption>
         </figure>
         <p className="mt-10 text-xl leading-relaxed">
           We are a student team building an autonomous boat from the ground up at UW-Madison.
@@ -84,6 +84,34 @@ export default function Page() {
         <h2 className={h2}>Progress</h2>
         <p className={prose}>Our model boat floats, and the full design is taking shape in CAD.</p>
         <ProgressGallery photos={PROGRESS} />
+      </section>
+
+      <section id="cfd" className={section}>
+        <h2 className={h2}>Hull simulation</h2>
+        <p className={prose}>
+          We simulate the hull in OpenFOAM before we build it. This run ramps the speed up to 30 mph and shows how the
+          hull trims and what it does to the water.
+        </p>
+        <figure className="mt-6">
+          <video
+            controls
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/cfd/hull-speed-ramp-poster.jpg"
+            width={1280}
+            height={720}
+            className="h-auto w-full rounded-lg border border-zinc-200 bg-white dark:border-zinc-700"
+          >
+            <source src="/cfd/hull-speed-ramp.mp4" type="video/mp4" />
+            Your browser can&rsquo;t play this video. <a href="/cfd/hull-speed-ramp.mp4">Download it</a>.
+          </video>
+          <figcaption className="mt-2 text-sm text-zinc-500">
+            OpenFOAM simulation of the hull as its speed ramps up. Color on the water is surface height (mm); color on the hull is
+            pressure (kPa).
+          </figcaption>
+        </figure>
       </section>
 
       <section id="groups" className={section}>

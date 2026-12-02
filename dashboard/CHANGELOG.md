@@ -3,6 +3,14 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.5 — 2026-12-02
+
+New hero image at the top of the home page (and the handout): the current hull in CAD with the bulkheads and internals laid out.
+New "Hull simulation" section on the home page with the OpenFOAM speed-ramp video (`public/cfd/`, converted to H.264 MP4
+with a poster frame so it plays in every browser). Andrew Wolf is added to the team as Software lead (his bio is still a
+placeholder). The hull design freeze moves to Dec 10 and now sits after the mechanical and electrical freeze on the
+timeline. Empty draft for this week's newsletter in `newsletters/2026-12-02/`.
+
 ## 0.8.4 — 2026-11-14
 
 Home page: new "Progress" section with five photos (the model boat floating, the build, and CAD of the hull session, top
