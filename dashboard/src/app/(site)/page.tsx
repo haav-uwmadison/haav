@@ -68,18 +68,6 @@ export default function Page() {
         <SponsorList sponsors={SPONSORS} />
       </section>
 
-      <section id="boat" className={section}>
-        <h2 className={h2}>Basic Spec</h2>
-        <p className={prose}>
-          A 4-6 foot composite hull. Autonomy using GPS, IMU and LIDAR.
-        </p>
-        <ul aria-label="Key specs" className="mt-6 flex flex-wrap gap-2 font-mono text-sm">
-          {["4–6 ft composite hull", "GPS", "IMU", "LIDAR", "30 lb payload", "2 mile course"].map((t) => (
-            <li key={t} className="rounded-full border border-zinc-200 px-3 py-1 text-zinc-600 dark:border-zinc-700 dark:text-zinc-400">{t}</li>
-          ))}
-        </ul>
-      </section>
-
       <section id="progress" className={section}>
         <h2 className={h2}>Progress</h2>
         <p className={prose}>Our model boat floats, and the full design is taking shape in CAD.</p>

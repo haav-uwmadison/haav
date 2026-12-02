@@ -11,6 +11,8 @@ with a poster frame so it plays in every browser). Andrew Wolf is added to the t
 placeholder). The hull design freeze moves to Dec 10 and now sits after the mechanical and electrical freeze on the
 timeline. Empty draft for this week's newsletter in `newsletters/2026-12-02/`.
 
+Removed the "Basic Spec" section (the spec chips) from the home page.
+
 ## 0.8.4 — 2026-11-14
 
 Home page: new "Progress" section with five photos (the model boat floating, the build, and CAD of the hull session, top
