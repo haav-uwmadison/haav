@@ -16,6 +16,8 @@ Removed the description under the "First nautical mile" milestone on the timelin
 
 Patrick Grunklee's bio drops "Was a" before his Northrop Grumman internship.
 
+Andrew Wolf's team card gets his full bio (AeroVironment, the Grainger Makerspace, FAA Part 107) and a LinkedIn link.
+
 New newsletter template, `newsletters/_template/`: the usual sections (headline, this week, progress, team news, sponsors,
 asks, upcoming dates, sign-off) with `TODO` where the text goes. Copy it to start a newsletter.
 

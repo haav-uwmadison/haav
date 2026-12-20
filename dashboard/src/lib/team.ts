@@ -33,8 +33,9 @@ export const TEAM = [
   },
   {
     name: "Andrew Wolf",
+    linkedin: "https://www.linkedin.com/in/wolfandrew00/",
     role: "Software lead",
-    bio: "Leads the software group. Background in defense tech.",
+    bio: "A computer engineering student with experience in embedded software and sensing. Interned at AeroVironment building video recording software for infrared cameras on embedded Linux. Also works at the Grainger Makerspace maintaining job-tracking software for 45+ 3D printers, and holds an FAA Part 107 license.",
   },
 ] as const;
 
