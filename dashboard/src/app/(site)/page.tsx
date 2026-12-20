@@ -20,7 +20,7 @@ export default function Page() {
   return (
     <div className="space-y-12">
       <section className="pt-8">
-        <h1 className="wordmark text-5xl sm:text-6xl">Haav</h1>
+        <h1 id="hero-wordmark" className="wordmark text-5xl sm:text-6xl">Haav</h1>
         <p className="tagline mt-5 text-[11px] leading-relaxed text-zinc-500 sm:text-xs">Highly Amphibious / Autonomous Vessel</p>
         <figure className="mt-10">
         <div className="overflow-hidden rounded-card border border-zinc-200 bg-white dark:border-zinc-700">

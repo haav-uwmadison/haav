@@ -6,7 +6,9 @@ are kept — this folder versions independently of `cad/`, `optimization/`, and 
 ## 0.8.9 — 2026-12-20
 
 Home page: the Progress section drops its intro line ("Our model boat floats…"), the "First nautical mile" milestone
-drops its description, and "Slow drives on the water" now reads "Manual first and then with autonomy."
+drops its description, and "Slow drives on the water" now reads "Manual first and then with autonomy." On the home page the header's small HAAV
+wordmark stays hidden while the big one in the hero is on screen and fades in once you scroll past it, so the name isn't shown
+twice at the top; other pages show it as before.
 
 ## 0.8.8 — 2026-12-20
 
