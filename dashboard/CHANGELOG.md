@@ -19,6 +19,8 @@ Patrick Grunklee's bio drops "Was a" before his Northrop Grumman internship.
 New newsletter template, `newsletters/_template/`: the usual sections (headline, this week, progress, team news, sponsors,
 asks, upcoming dates, sign-off) with `TODO` where the text goes. Copy it to start a newsletter.
 
+The home page hero is now a photo of the finished fiberglass hull (`public/haav-hull-photo.webp`), replacing the CAD image; the handout still uses the CAD image.
+
 Removed the "Basic Spec" section (the spec chips) from the home page. "Become a member" now reads "Join the team" on the home page, the join page, its metadata and the 404 page.
 
 ## 0.8.4 — 2026-11-14

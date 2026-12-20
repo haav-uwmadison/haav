@@ -25,16 +25,16 @@ export default function Page() {
         <figure className="mt-10">
         <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-700">
           <Image
-            src="/haav-hull.webp"
-            alt="CAD model of the Haav hull seen from above, showing the bulkheads, electronics and enclosure inside"
-            width={1251}
-            height={1169}
+            src="/haav-hull-photo.webp"
+            alt="Two team members standing behind the untrimmed fiberglass Haav hull on a work table"
+            width={1600}
+            height={1200}
             priority
             sizes="(min-width: 672px) 624px, calc(100vw - 3rem)"
-            className="mx-auto h-auto max-h-[24rem] w-full object-contain"
+            className="h-auto w-full"
           />
         </div>
-        <figcaption className="mt-2 text-sm text-zinc-500">Our current hull design, with the internals laid out.</figcaption>
+        <figcaption className="mt-2 text-sm text-zinc-500">Our fiberglass hull, fresh out of the mold in December 2026.</figcaption>
         </figure>
         <p className="mt-10 text-xl leading-relaxed">
           We are a student team building an autonomous boat from the ground up at UW-Madison.
