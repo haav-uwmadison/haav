@@ -6,6 +6,10 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+// The HAAV wordmark: Schibsted Grotesk (an Oslo-made grotesk) in wide-tracked capitals. Apple Mail and iOS load it from
+// Google Fonts; Gmail and Outlook drop web fonts and fall back to Helvetica/Arial, which keep the same look.
+const wordmarkFontUrl = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&display=swap";
+const wordmark = '"Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif';
 const ink = "#18181b";
 const body = "#3f3f46";
 const muted = "#71717a";
@@ -34,14 +38,12 @@ export type NewsletterEmailProps = {
   preview?: string;
   /** Shown under the wordmark, e.g. "November 2026". */
   dateLabel?: string;
-  /** The square logo mark in the header (public/email/haav-mark.png on the right origin). */
-  logoUrl: string;
   /** Where the footer's unsubscribe link points. Resend replaces {{{RESEND_UNSUBSCRIBE_URL}}} in a broadcast. */
   unsubscribeUrl: string;
   children: ReactNode;
 };
 
-export function NewsletterEmail({ preview, dateLabel, logoUrl, unsubscribeUrl, children }: NewsletterEmailProps) {
+export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }: NewsletterEmailProps) {
   return (
     <html lang="en">
       {/* eslint-disable-next-line @next/next/no-head-element -- email HTML, not a Next page */}
@@ -51,6 +53,7 @@ export function NewsletterEmail({ preview, dateLabel, logoUrl, unsubscribeUrl, c
         <meta name="color-scheme" content="light dark" />
         <meta name="supported-color-schemes" content="light dark" />
         <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+        <link rel="stylesheet" href={wordmarkFontUrl} />
         <style dangerouslySetInnerHTML={{ __html: darkMode }} />
       </head>
       <body className="bg" style={{ margin: 0, padding: 0, backgroundColor: "#ffffff", fontFamily: sans }}>
@@ -76,17 +79,11 @@ export function NewsletterEmail({ preview, dateLabel, logoUrl, unsubscribeUrl, c
                         <table role="presentation" width="100%" cellPadding={0} cellSpacing={0}>
                           <tbody>
                             <tr>
-                              <td width={54} valign="middle" style={{ width: 54 }}>
-                                <a href={SITE_URL} style={{ textDecoration: "none" }}>
-                                  {/* eslint-disable-next-line @next/next/no-img-element -- this renders to email HTML, not a Next page */}
-                                  <img src={logoUrl} width={42} height={42} alt="" style={{ display: "block", width: 42, height: 42, border: 0, borderRadius: 10 }} />
-                                </a>
-                              </td>
                               <td valign="middle">
-                                <a href={SITE_URL} className="ink" style={{ color: ink, fontFamily: sans, fontSize: 26, lineHeight: "28px", fontWeight: 700, letterSpacing: "-0.03em", textDecoration: "none" }}>
-                                  {SITE_NAME}
+                                <a href={SITE_URL} className="ink" style={{ color: ink, fontFamily: wordmark, fontSize: 26, lineHeight: "30px", fontWeight: 700, letterSpacing: "0.3em", textDecoration: "none" }}>
+                                  {SITE_NAME.toUpperCase()}
                                 </a>
-                                <div className="muted" style={{ marginTop: 3, color: muted, fontFamily: mono, fontSize: 11, lineHeight: "15px" }}>
+                                <div className="muted" style={{ marginTop: 4, color: muted, fontFamily: mono, fontSize: 11, lineHeight: "15px" }}>
                                   Highly Amphibious / Autonomous Vessel
                                 </div>
                               </td>

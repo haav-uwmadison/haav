@@ -6,7 +6,7 @@ are kept — this folder versions independently of `cad/`, `optimization/`, and 
 ## 0.8.6 — 2026-12-20
 
 New `<Grid>` tag for newsletters: pictures side by side, two or three to a row, instead of one full-width picture per
-row. `<Sponsor>` takes an optional `href` that links the name. The email header is redesigned: an emerald accent bar, the site's boat logo mark (`public/email/haav-mark.png`) beside the wordmark and tagline, and a "Newsletter" label with the month on the right. The December newsletter (`newsletters/2026-12-19/`) is drafted: the hull mold and layup, phase by phase, with its
+row. `<Sponsor>` takes an optional `href` that links the name. The email header is redesigned: an emerald accent bar, a HAAV wordmark in wide-tracked Schibsted Grotesk capitals (Helvetica/Arial where web fonts don't load) above the tagline, and a "Newsletter" label with the month on the right. The December newsletter (`newsletters/2026-12-19/`) is drafted: the hull mold and layup, phase by phase, with its
 photos in square grids. Fixed the spelling of Dave Elsmo's name in the kickoff newsletter.
 
 ## 0.8.4 — 2026-11-14
