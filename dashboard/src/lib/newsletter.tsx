@@ -103,7 +103,7 @@ export async function renderNewsletter(slug: string, { assetBase, unsubscribeUrl
     throw new Error(`Couldn't read newsletters/${slug}/${FILE}: ${err instanceof Error ? err.message : String(err)}`);
   }
   const email = (
-    <NewsletterEmail preview={meta.preview} dateLabel={dateLabel(meta.date)} unsubscribeUrl={unsubscribeUrl}>
+    <NewsletterEmail preview={meta.preview} dateLabel={dateLabel(meta.date)} logoUrl={`${assetBase}/email/haav-mark.png`} unsubscribeUrl={unsubscribeUrl}>
       <Content components={components(slug, assetBase, imageUrls)} />
     </NewsletterEmail>
   );

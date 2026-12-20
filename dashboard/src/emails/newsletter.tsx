@@ -11,9 +11,11 @@ const body = "#3f3f46";
 const muted = "#71717a";
 const rule = "#e4e4e7";
 const emerald = "#047857";
+const accent = "#10b981"; // emerald-500, the site's brand green (logo wave, accent-color)
 
 const darkMode = `
   :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
   @media (prefers-color-scheme: dark) {
     .bg { background-color: #0a0a0a !important; }
     .card { background-color: #0a0a0a !important; }
@@ -22,6 +24,7 @@ const darkMode = `
     .muted { color: #a1a1aa !important; }
     .rule { border-color: #27272a !important; }
     .link { color: #34d399 !important; }
+    .accent { color: #34d399 !important; }
     .button { background-color: #ededed !important; color: #18181b !important; }
   }
 `;
@@ -31,12 +34,14 @@ export type NewsletterEmailProps = {
   preview?: string;
   /** Shown under the wordmark, e.g. "November 2026". */
   dateLabel?: string;
+  /** The square logo mark in the header (public/email/haav-mark.png on the right origin). */
+  logoUrl: string;
   /** Where the footer's unsubscribe link points. Resend replaces {{{RESEND_UNSUBSCRIBE_URL}}} in a broadcast. */
   unsubscribeUrl: string;
   children: ReactNode;
 };
 
-export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }: NewsletterEmailProps) {
+export function NewsletterEmail({ preview, dateLabel, logoUrl, unsubscribeUrl, children }: NewsletterEmailProps) {
   return (
     <html lang="en">
       {/* eslint-disable-next-line @next/next/no-head-element -- email HTML, not a Next page */}
@@ -45,6 +50,7 @@ export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
         <meta name="supported-color-schemes" content="light dark" />
+        <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
         <style dangerouslySetInnerHTML={{ __html: darkMode }} />
       </head>
       <body className="bg" style={{ margin: 0, padding: 0, backgroundColor: "#ffffff", fontFamily: sans }}>
@@ -62,13 +68,41 @@ export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }
                 <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} className="card" style={{ maxWidth: 600, backgroundColor: "#ffffff" }}>
                   <tbody>
                     <tr>
-                      <td className="rule" style={{ padding: "0 0 16px", borderBottom: `1px solid ${rule}` }}>
-                        <a href={SITE_URL} className="ink" style={{ color: ink, fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", textDecoration: "none" }}>
-                          {SITE_NAME}
-                        </a>
-                        <div className="muted" style={{ marginTop: 4, color: muted, fontFamily: mono, fontSize: 12 }}>
-                          Highly Amphibious / Autonomous Vessel{dateLabel ? ` · ${dateLabel}` : ""}
-                        </div>
+                      {/* A thin emerald bar across the top, the site's accent colour. */}
+                      <td style={{ height: 4, lineHeight: "4px", fontSize: 0, backgroundColor: accent, borderRadius: 2 }}>&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td className="rule" style={{ padding: "20px 0 18px", borderBottom: `1px solid ${rule}` }}>
+                        <table role="presentation" width="100%" cellPadding={0} cellSpacing={0}>
+                          <tbody>
+                            <tr>
+                              <td width={54} valign="middle" style={{ width: 54 }}>
+                                <a href={SITE_URL} style={{ textDecoration: "none" }}>
+                                  {/* eslint-disable-next-line @next/next/no-img-element -- this renders to email HTML, not a Next page */}
+                                  <img src={logoUrl} width={42} height={42} alt="" style={{ display: "block", width: 42, height: 42, border: 0, borderRadius: 10 }} />
+                                </a>
+                              </td>
+                              <td valign="middle">
+                                <a href={SITE_URL} className="ink" style={{ color: ink, fontFamily: sans, fontSize: 26, lineHeight: "28px", fontWeight: 700, letterSpacing: "-0.03em", textDecoration: "none" }}>
+                                  {SITE_NAME}
+                                </a>
+                                <div className="muted" style={{ marginTop: 3, color: muted, fontFamily: mono, fontSize: 11, lineHeight: "15px" }}>
+                                  Highly Amphibious / Autonomous Vessel
+                                </div>
+                              </td>
+                              <td align="right" valign="middle" style={{ paddingLeft: 12, whiteSpace: "nowrap" }}>
+                                <div className="accent" style={{ color: emerald, fontFamily: mono, fontSize: 11, lineHeight: "15px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                                  Newsletter
+                                </div>
+                                {dateLabel && (
+                                  <div className="ink" style={{ marginTop: 3, color: ink, fontFamily: sans, fontSize: 14, lineHeight: "18px", fontWeight: 500 }}>
+                                    {dateLabel}
+                                  </div>
+                                )}
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </td>
                     </tr>
                     <tr>
