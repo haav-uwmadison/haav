@@ -54,7 +54,8 @@ Links that start with / point at haav.build.
   Outlook, cannot show `.webp`), and keep each under about 1 MB. Always fill in `alt`.
 - **Where the email's pictures load from.** With `BLOB_READ_WRITE_TOKEN` set (it is in `.env.local` once the Blob store is
   connected), **Send preview**, **Send to team**, **Send to everyone** and the **Upload photos** button first upload any
-  picture in the folder that isn't up yet to Vercel Blob, and the email links to those public URLs. So you can send from
+  picture in the folder that isn't up yet to Vercel Blob, and the email links to them through
+  `haav.build/newsletter-images/…`, which proxies to Blob so the images are on the sending domain. So you can send from
   localhost without deploying. An unchanged picture is uploaded once; a swapped one gets a new URL automatically.
   Without the token, the email falls back to `haav.build/newsletters/<id>/`, which only has the pictures once the site is
   deployed with your files.

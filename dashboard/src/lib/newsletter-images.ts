@@ -2,11 +2,14 @@
 // The files stay in newsletters/<id>/. Each one is uploaded to Vercel Blob under a name that includes a hash of its
 // contents, so an unchanged picture is uploaded once, a changed one gets a new URL (mail apps cache by URL), and an
 // old email keeps working. Needs BLOB_READ_WRITE_TOKEN (set by connecting the Blob store to the Vercel project).
+// The email links to each picture through haav.build/newsletter-images/..., which next.config.ts proxies to the Blob
+// store, so the images are on the sending domain rather than a vercel-storage.com address.
 import { createHash } from "node:crypto";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { BlobNotFoundError, head, put } from "@vercel/blob";
 import { NEWSLETTER_DIR, validSlug } from "./newsletter";
+import { SITE_URL } from "./site";
 
 export const blobConfigured = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 
@@ -20,7 +23,7 @@ const TYPES: Record<string, string> = {
 const MAX_BYTES = 5 * 1024 * 1024;
 
 export type PublishedImages = {
-  /** File name in the newsletter's folder -> its public URL. */
+  /** File name in the newsletter's folder -> its public URL on haav.build. */
   urls: Record<string, string>;
   uploaded: number;
   alreadyThere: number;
@@ -43,18 +46,20 @@ export async function publishImages(slug: string): Promise<PublishedImages> {
       if (bytes.length > MAX_BYTES) throw new Error(`${file} is ${(bytes.length / 1048576).toFixed(1)} MB. Keep each picture under 5 MB.`);
       const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 10);
       const pathname = `newsletters/${slug}/${hash}-${file}`;
+      const onSite = `${SITE_URL}/newsletter-images/${slug}/${hash}-${file}`;
       try {
-        out.urls[file] = (await head(pathname)).url;
+        await head(pathname);
+        out.urls[file] = onSite;
         out.alreadyThere++;
       } catch (e) {
         if (!(e instanceof BlobNotFoundError)) throw e;
-        const blob = await put(pathname, bytes, {
+        await put(pathname, bytes, {
           access: "public",
           addRandomSuffix: false,
           allowOverwrite: true, // same name means same contents, so a race between two uploads is harmless
           contentType: TYPES[path.extname(file).toLowerCase()],
         });
-        out.urls[file] = blob.url;
+        out.urls[file] = onSite;
         out.uploaded++;
       }
     })
