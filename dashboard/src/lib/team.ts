@@ -12,7 +12,7 @@ export const TEAM = [
     name: "Patrick Grunklee",
     linkedin: "https://www.linkedin.com/in/patrickgrunklee/",
     role: "Hull and optimization lead",
-    bio: "An industrial engineering major with experience in optimization, composites and DFM. Was a manufacturing engineer intern at Northrop Grumman, working in solid rocket motor composites manufacturing. Also has supply chain experience at John Deere, working on DFM and cost-optimal material selection for agricultural equipment.",
+    bio: "An industrial engineering major with experience in optimization, composites and DFM. Manufacturing engineer intern at Northrop Grumman, working in solid rocket motor composites manufacturing. Also has supply chain experience at John Deere, working on DFM and cost-optimal material selection for agricultural equipment.",
   },
   {
     name: "Will Hennen",
@@ -30,6 +30,12 @@ export const TEAM = [
     linkedin: "https://www.linkedin.com/in/peytonolson/",
     role: "Structural and mechanical lead",
     bio: "A mechanical engineering student and a member of the Baja SAE front suspension team. There, Peyton designed and analyzed the upper and lower control arms in SolidWorks, and machines and welds competition parts (lathe, CNC mill, MIG/TIG).",
+  },
+  {
+    name: "Andrew Wolf",
+    linkedin: "https://www.linkedin.com/in/wolfandrew00/",
+    role: "Software lead",
+    bio: "A computer engineering student with experience in embedded software and sensing. Interned at AeroVironment building video recording software for infrared cameras on embedded Linux. Also works at the Grainger Makerspace maintaining job-tracking software for 45+ 3D printers, and holds an FAA Part 107 license.",
   },
 ] as const;
 

@@ -4,6 +4,48 @@ export type ProgressPhoto = { src: string; alt: string; caption: string; width: 
 
 export const PROGRESS: readonly ProgressPhoto[] = [
   {
+    src: "/progress/hull-out-of-mold.jpg",
+    alt: "The untrimmed fiberglass hull on the floor, the red-taped printed mold beside it, and a smiling team member behind",
+    caption: "December: our fiberglass hull, out of the mold, with the 3D printed mold beside it.",
+    width: 1600,
+    height: 1600,
+  },
+  {
+    src: "/progress/vacuum-bagging.jpg",
+    alt: "The mold covered in a clear plastic vacuum bag sealed with yellow tape around the table edge, with a vacuum hose attached",
+    caption: "The layup under vacuum for four hours.",
+    width: 800,
+    height: 800,
+  },
+  {
+    src: "/progress/thermal-camera.jpg",
+    alt: "A hand holding a FLIR thermal camera whose screen shows the bagged layup glowing warm",
+    caption: "Checking the curing layup with a thermal camera.",
+    width: 800,
+    height: 800,
+  },
+  {
+    src: "/progress/layup-prep.jpg",
+    alt: "Four team members standing around the red-taped mold on a table inside a booth, two of them in white coveralls",
+    caption: "Patrick getting the team ready for the layup at the Physical Sciences Lab.",
+    width: 768,
+    height: 768,
+  },
+  {
+    src: "/progress/printed-mold.jpg",
+    alt: "Three 3D printed hull mold sections, white and grey with diagonal internal bracing, lined up end to end on a table",
+    caption: "The hull mold, 3D printed in PLA sections.",
+    width: 768,
+    height: 768,
+  },
+  {
+    src: "/progress/layup-test.jpg",
+    alt: "A flat fiberglass test panel on a plastic-covered table, with TotalBoat mixing cups and blue spreaders beside it",
+    caption: "Layup test panels to choose our layer schedule.",
+    width: 768,
+    height: 768,
+  },
+  {
     src: "/progress/model-boat-floats.jpg",
     alt: "Two team members watching the model boat float in the Marine Robotics Lab pool",
     caption: "The model boat floats! Testing in the pool at the UW–Madison Marine Robotics Lab.",
