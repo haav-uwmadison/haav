@@ -1,5 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#09090b"/>
-  <path d="M6 10h20l-4 12.5a2.5 2.5 0 0 1-2.4 1.8h-6.8a2.5 2.5 0 0 1-2.4-1.8L6 10Z" stroke="#fafafa" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M4 17c2.5-1.8 4.5-1.8 7 0s4.5 1.8 7 0 4.5-1.8 7 0 2.5 1 3 .6" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- The brand board's dark tile: the H of the HAAV wordmark (Schibsted Grotesk Bold, outlined) in paper on Night, with the emerald bar across the top. No other mark. -->
+  <clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
+  <rect width="32" height="32" rx="7" fill="#0a0a0a"/>
+  <rect width="32" height="4.5" fill="#10b981" clip-path="url(#tile)"/>
+  <path transform="translate(6.363 27) scale(0.0125 -0.0125)" fill="#ffffff" d="M142 0V1440H451V853H1091V1440H1400V0H1091V592H451V0Z"/>
 </svg>

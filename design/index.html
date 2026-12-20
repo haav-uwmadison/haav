@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HAAV Brand Board</title>
+<meta name="description" content="The HAAV brand board: wordmark, colour, type and usage." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #18181b; --night: #0a0a0a; --paper: #ffffff; --body: #3f3f46; --muted: #71717a; --rule: #e4e4e7; --mist: #f4f4f5;
+    --e500: #10b981; --e700: #047857; --e400: #34d399;
+    --mark: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --sans: "Geist", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  .page { max-width: 1200px; margin: 0 auto; padding: 0 40px 64px; }
+  .bar { height: 6px; background: var(--e500); }
+  .label { font-family: var(--mark); font-weight: 700; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .label.green { color: var(--e700); }
+  .wm { font-family: var(--mark); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; margin-right: -.3em; line-height: 1; }
+  .tag { font-family: var(--mark); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+  .note { font-family: var(--mono); font-size: 12px; line-height: 18px; color: var(--muted); }
+
+  header { display: flex; justify-content: space-between; align-items: flex-end; padding: 48px 0 28px; border-bottom: 1px solid var(--rule); }
+  header .wm { font-size: 22px; }
+  section { padding: 40px 0; border-bottom: 1px solid var(--rule); }
+  section:last-of-type { border-bottom: 0; }
+  .head { display: flex; gap: 16px; align-items: baseline; margin-bottom: 24px; }
+  .head .num { font-family: var(--mono); font-size: 12px; color: var(--e700); }
+  .head h2 { margin: 0; font-family: var(--mark); font-weight: 700; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tile { border-radius: 14px; padding: 56px 40px; display: flex; flex-direction: column; justify-content: center; min-height: 300px; position: relative; }
+  .tile.light { background: var(--mist); }
+  .tile.dark { background: var(--night); color: #ededed; }
+  .tile .wm { font-size: 72px; }
+  .tile .tag { font-size: 12px; margin-top: 18px; color: var(--muted); }
+  .tile.dark .tag { color: #a1a1aa; }
+  .tile .corner { position: absolute; left: 40px; bottom: 22px; }
+  .tile.dark .corner { color: #71717a; }
+
+  .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+  .spec { border-top: 2px solid var(--ink); padding-top: 12px; }
+  .spec b { display: block; font-size: 15px; font-weight: 600; margin: 6px 0 2px; }
+
+  .name { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .name div { border-radius: 14px; background: var(--mist); padding: 28px 24px; }
+  .name .l { font-family: var(--mark); font-weight: 700; font-size: 64px; line-height: 1; }
+  .name .w { margin-top: 18px; font-size: 18px; font-weight: 500; }
+  .name .w span { color: var(--e700); }
+
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .sw { border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); }
+  .sw .chip { height: 120px; }
+  .sw .meta { padding: 14px 16px; }
+  .sw .meta b { display: block; font-size: 15px; font-weight: 600; }
+  .sw.wide { grid-column: span 2; }
+  .sw.wide .chip { height: 160px; display: flex; align-items: flex-end; padding: 18px; }
+
+  .types { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; }
+  .type { border-radius: 14px; border: 1px solid var(--rule); padding: 28px; }
+  .type .big { font-size: 56px; line-height: 1.05; margin: 14px 0 18px; }
+  .type .alpha { font-size: 15px; line-height: 24px; color: var(--body); }
+
+  .apps { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+  .photo { border-radius: 14px; overflow: hidden; position: relative; min-height: 420px; background: #222 url(hull.jpg) center/cover; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 40%, rgba(0,0,0,0) 62%, rgba(0,0,0,.6) 100%); }
+  .photo > * { position: relative; z-index: 1; }
+  .photo .top { position: absolute; top: 26px; left: 28px; color: #fff; }
+  .photo .top .wm { font-size: 30px; }
+  .photo .bot { position: absolute; bottom: 24px; left: 28px; right: 28px; color: #fff; display: flex; justify-content: space-between; align-items: flex-end; }
+  .photo .bot .tag { font-size: 11px; color: rgba(255,255,255,.85); }
+  .email { align-self: start; border-radius: 14px; border: 1px solid var(--rule); padding: 26px 28px; }
+  .email .accent { height: 4px; border-radius: 2px; background: var(--e500); }
+  .email .row { display: flex; justify-content: space-between; align-items: center; padding: 18px 0 16px; border-bottom: 1px solid var(--rule); }
+  .email .wm { font-size: 24px; }
+  .email h3 { font-size: 22px; letter-spacing: -.02em; margin: 20px 0 8px; }
+  .email p { margin: 0; font-size: 14px; line-height: 22px; color: var(--body); }
+  .email .btn { display: inline-block; margin-top: 16px; background: var(--ink); color: #fff; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 500; }
+
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rules ul { margin: 0; padding: 0; list-style: none; }
+  .rules li { padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 15px; line-height: 22px; color: var(--body); }
+  .rules li:last-child { border-bottom: 0; }
+  .rules .do::before { content: "Do"; }
+  .rules .dont::before { content: "Don't"; }
+  .rules .do::before, .rules .dont::before { display: inline-block; width: 56px; font-family: var(--mark); font-weight: 700; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+  .rules .do::before { color: var(--e700); }
+  .rules .dont::before { color: #b91c1c; }
+
+  footer { display: flex; justify-content: space-between; padding-top: 28px; border-top: 1px solid var(--rule); }
+  a { color: var(--e700); }
+
+  @media (max-width: 860px) {
+    .page { padding: 0 20px 48px; }
+    .grid2, .apps, .rules, .types { grid-template-columns: 1fr; }
+    .specs, .name, .swatches { grid-template-columns: 1fr 1fr; }
+    .tile .wm { font-size: 48px; }
+    .name .l { font-size: 44px; }
+    .name div { padding: 20px 16px; min-width: 0; }
+    .name .w { font-size: 15px; }
+    header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    header > div:last-child { text-align: left !important; }
+  }
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="wm">Haav</div>
+      <div class="label" style="margin-top:10px">Highly Amphibious / Autonomous Vessel</div>
+    </div>
+    <div style="text-align:right">
+      <div class="label green">Brand board</div>
+      <div class="note" style="margin-top:4px">v1 · December 2026</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="head"><span class="num">01</span><h2>Wordmark</h2></div>
+    <div class="grid2">
+      <div class="tile light">
+        <div class="wm">Haav</div>
+        <div class="tag">Highly Amphibious / Autonomous Vessel</div>
+        <div class="corner note">Ink on paper</div>
+      </div>
+      <div class="tile dark">
+        <div class="wm">Haav</div>
+        <div class="tag">Highly Amphibious / Autonomous Vessel</div>
+        <div class="corner note">Paper on night</div>
+      </div>
+    </div>
+    <div class="specs">
+      <div class="spec"><span class="label">Typeface</span><b>Schibsted Grotesk Bold</b><span class="note">Designed in Oslo</span></div>
+      <div class="spec"><span class="label">Case</span><b>Always capitals</b><span class="note">HAAV, never Haav or haav</span></div>
+      <div class="spec"><span class="label">Tracking</span><b>+300 wordmark · +200 tagline</b><span class="note">letter-spacing 0.3em / 0.2em</span></div>
+      <div class="spec"><span class="label">Clear space</span><b>Height of the H</b><span class="note">on every side; min. 14px tall</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">02</span><h2>The name</h2></div>
+    <div class="name">
+      <div><div class="l">H</div><div class="w"><span>H</span>ighly</div></div>
+      <div><div class="l">A</div><div class="w"><span>A</span>mphibious</div></div>
+      <div><div class="l">A</div><div class="w"><span>A</span>utonomous</div></div>
+      <div><div class="l">V</div><div class="w"><span>V</span>essel</div></div>
+    </div>
+    <p class="note" style="margin:16px 0 0">In running text, write "Haav". The all-caps form is the wordmark.</p>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">03</span><h2>Colour</h2></div>
+    <div class="swatches">
+      <div class="sw wide"><div class="chip" style="background:var(--e500)"><span class="wm" style="font-size:28px;color:#fff">Haav</span></div><div class="meta"><b>Emerald</b><span class="note">#10B981 · the accent: bars, highlights, one per layout</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink</b><span class="note">#18181B · text, wordmark</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--night)"></div><div class="meta"><b>Night</b><span class="note">#0A0A0A · dark backgrounds</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>Paper</b><span class="note">#FFFFFF · light backgrounds</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--muted)"></div><div class="meta"><b>Zinc</b><span class="note">#71717A · captions, labels</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--e700)"></div><div class="meta"><b>Deep emerald</b><span class="note">#047857 · links on light</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--e400)"></div><div class="meta"><b>Light emerald</b><span class="note">#34D399 · links on dark</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">04</span><h2>Type</h2></div>
+    <div class="types">
+      <div class="type">
+        <span class="label">Display · Schibsted Grotesk</span>
+        <div class="big" style="font-family:var(--mark);font-weight:700;letter-spacing:.3em;text-transform:uppercase">Haav</div>
+        <div class="alpha" style="font-family:var(--mark);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px">Wordmark · labels · section heads</div>
+      </div>
+      <div class="type">
+        <span class="label">Text · Geist</span>
+        <div class="big" style="font-family:var(--sans);font-weight:600;letter-spacing:-.03em">Aa</div>
+        <div class="alpha">Headlines and body copy on the website and in the newsletter. Tight, plain, readable.</div>
+      </div>
+      <div class="type">
+        <span class="label">Data · Geist Mono</span>
+        <div class="big" style="font-family:var(--mono);font-weight:400;letter-spacing:-.04em">0.71</div>
+        <div class="alpha" style="font-family:var(--mono);font-size:13px">Specs, numbers, part IDs, dates.<br /><span style="white-space:nowrap">4 ft · 1.5 gal · 20 lb</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">05</span><h2>In use</h2></div>
+    <div class="apps">
+      <div class="photo" role="img" aria-label="Two team members behind the fiberglass hull, with the HAAV wordmark over the photo">
+        <div class="top"><div class="wm">Haav</div></div>
+        <div class="bot"><span class="tag">Hull layup · December 2026</span><span class="tag">haav.build</span></div>
+      </div>
+      <div class="email">
+        <div class="accent"></div>
+        <div class="row">
+          <div><div class="wm">Haav</div><div class="tag" style="font-size:9px;margin-top:8px;color:var(--muted)">Highly Amphibious / Autonomous Vessel</div></div>
+          <div style="text-align:right"><div class="label green" style="font-size:9px">Newsletter</div><div style="font-size:13px;font-weight:500;margin-top:3px">December 2026</div></div>
+        </div>
+        <h3>We did a lot in December!</h3>
+        <p>Molding, layup, vacuum bagging and more. A short update from the shop on where the boat is and what's next.</p>
+        <span class="btn">Support the build</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><span class="num">06</span><h2>Usage</h2></div>
+    <div class="rules">
+      <ul>
+        <li class="do">Set the wordmark in ink, paper or emerald only.</li>
+        <li class="do">Give it room. Lots of white space, flat colour, thin rules.</li>
+        <li class="do">Use one emerald accent per layout, like the bar at the top.</li>
+        <li class="do">Pair it with real photos of the boat and the build.</li>
+      </ul>
+      <ul>
+        <li class="dont">Add an icon or mark next to the wordmark.</li>
+        <li class="dont">Tighten the tracking or set it in lowercase.</li>
+        <li class="dont">Add gradients, shadows, outlines or effects.</li>
+        <li class="dont">Swap in another typeface for the wordmark.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span class="note">HAAV · UW–Madison · <a href="https://haav.build">haav.build</a></span>
+    <span class="note"><a href="brand-board.png">Download PNG</a></span>
+  </footer>
+</div>
+</body>
+</html>

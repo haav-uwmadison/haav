@@ -32,13 +32,21 @@ Links that start with / point at haav.build.
 
 <Figure src="hull.jpg" alt="Describe the picture" caption="Optional caption underneath." />
 
+<Grid>
+<Figure src="left.jpg" alt="..." caption="Left." />
+<Figure src="right.jpg" alt="..." caption="Right." />
+</Grid>
+
 <Button href="/join">Become a member</Button>
 
 <Sponsor src="acme.png" alt="Acme logo" name="Acme">donated the epoxy.</Sponsor>
 ```
 
+- **Grids**: wrap figures in `<Grid>` to show them side by side instead of one per row, two to a row by default or
+  three with `<Grid columns="3">`. Put each `<Figure>` on its own line inside, with no blank lines between them. Email
+  apps cannot crop pictures, so crop grid photos to squares (or all to the same shape) first, or the rows come out uneven.
 - **Sponsors**: `<Sponsor src alt name>what they gave</Sponsor>` shows the logo in a box on the left and the text beside it.
-  Add `width="90"` (pixels, default 170) to shrink a squarish logo. Write the tag on one line, and use `.png`, not `.svg`.
+  Add `href="https://..."` to link the name to their site. Add `width="90"` (pixels, default 170) to shrink a squarish logo. Write the tag on one line, and use `.png`, not `.svg`.
   Do not use a lowercase `<img>` tag: MDX skips the path fix and the picture will not load.
 - **Images** are files in the same folder, named in `src`. Use `.jpg` or `.png` (some mail apps, notably desktop
   Outlook, cannot show `.webp`), and keep each under about 1 MB. Always fill in `alt`.

@@ -1,19 +1,25 @@
 // The Haav newsletter email: the layout plus the pieces newsletters/*/newsletter.mdx can use. Email clients ignore most
 // modern CSS, so this is table layout with inline styles (the dark-mode block at the top is the one exception).
 // Colors and type follow the website: zinc text, emerald links, a monospace tagline.
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Children, isValidElement, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+// The HAAV wordmark and header labels: Schibsted Grotesk (an Oslo-made grotesk) in tracked capitals. Apple Mail and iOS load it from
+// Google Fonts; Gmail and Outlook drop web fonts and fall back to Helvetica/Arial, which keep the same look.
+const wordmarkFontUrl = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&display=swap";
+const wordmark = '"Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif';
 const ink = "#18181b";
 const body = "#3f3f46";
 const muted = "#71717a";
 const rule = "#e4e4e7";
 const emerald = "#047857";
+const accent = "#10b981"; // emerald-500, the site's brand green (logo wave, accent-color)
 
 const darkMode = `
   :root { color-scheme: light dark; supported-color-schemes: light dark; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
   @media (prefers-color-scheme: dark) {
     .bg { background-color: #0a0a0a !important; }
     .card { background-color: #0a0a0a !important; }
@@ -22,6 +28,7 @@ const darkMode = `
     .muted { color: #a1a1aa !important; }
     .rule { border-color: #27272a !important; }
     .link { color: #34d399 !important; }
+    .accent { color: #34d399 !important; }
     .button { background-color: #ededed !important; color: #18181b !important; }
   }
 `;
@@ -45,6 +52,8 @@ export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light dark" />
         <meta name="supported-color-schemes" content="light dark" />
+        <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+        <link rel="stylesheet" href={wordmarkFontUrl} />
         <style dangerouslySetInnerHTML={{ __html: darkMode }} />
       </head>
       <body className="bg" style={{ margin: 0, padding: 0, backgroundColor: "#ffffff", fontFamily: sans }}>
@@ -62,13 +71,35 @@ export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }
                 <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} className="card" style={{ maxWidth: 600, backgroundColor: "#ffffff" }}>
                   <tbody>
                     <tr>
-                      <td className="rule" style={{ padding: "0 0 16px", borderBottom: `1px solid ${rule}` }}>
-                        <a href={SITE_URL} className="ink" style={{ color: ink, fontSize: 24, fontWeight: 600, letterSpacing: "-0.02em", textDecoration: "none" }}>
-                          {SITE_NAME}
-                        </a>
-                        <div className="muted" style={{ marginTop: 4, color: muted, fontFamily: mono, fontSize: 12 }}>
-                          Highly Amphibious / Autonomous Vessel{dateLabel ? ` · ${dateLabel}` : ""}
-                        </div>
+                      {/* A thin emerald bar across the top, the site's accent colour. */}
+                      <td style={{ height: 4, lineHeight: "4px", fontSize: 0, backgroundColor: accent, borderRadius: 2 }}>&nbsp;</td>
+                    </tr>
+                    <tr>
+                      <td className="rule" style={{ padding: "20px 0 18px", borderBottom: `1px solid ${rule}` }}>
+                        <table role="presentation" width="100%" cellPadding={0} cellSpacing={0}>
+                          <tbody>
+                            <tr>
+                              <td valign="middle">
+                                <a href={SITE_URL} className="ink" style={{ color: ink, fontFamily: wordmark, fontSize: 26, lineHeight: "30px", fontWeight: 700, letterSpacing: "0.3em", textDecoration: "none" }}>
+                                  {SITE_NAME.toUpperCase()}
+                                </a>
+                                <div className="muted" style={{ marginTop: 6, color: muted, fontFamily: wordmark, fontSize: 10, lineHeight: "14px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                                  Highly Amphibious / Autonomous Vessel
+                                </div>
+                              </td>
+                              <td align="right" valign="middle" style={{ paddingLeft: 12, whiteSpace: "nowrap" }}>
+                                <div className="accent" style={{ color: emerald, fontFamily: wordmark, fontSize: 10, lineHeight: "14px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>
+                                  Newsletter
+                                </div>
+                                {dateLabel && (
+                                  <div className="ink" style={{ marginTop: 3, color: ink, fontFamily: sans, fontSize: 14, lineHeight: "18px", fontWeight: 500 }}>
+                                    {dateLabel}
+                                  </div>
+                                )}
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
                       </td>
                     </tr>
                     <tr>
@@ -149,6 +180,37 @@ export function Figure({ caption, ...img }: ComponentProps<"img"> & { caption?: 
   );
 }
 
+/**
+ * Pictures side by side instead of one per row: <Grid><Figure ... /><Figure ... /></Grid>. `columns` is 2 (default) or 3.
+ * Email clients can't crop with CSS, so give a grid square (or same-shaped) pictures to keep the rows even.
+ */
+export function Grid({ columns = 2, children }: { columns?: number | string; children?: ReactNode }) {
+  const n = Math.min(Math.max(Number(columns) || 2, 2), 3);
+  const items = Children.toArray(children).filter(isValidElement);
+  const rows = Array.from({ length: Math.ceil(items.length / n) }, (_, r) => items.slice(r * n, r * n + n));
+  const gap = 12;
+  return (
+    <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={{ margin: "0 0 4px", borderCollapse: "collapse", tableLayout: "fixed" }}>
+      <tbody>
+        {rows.map((row, r) => (
+          <tr key={r}>
+            {Array.from({ length: n }, (_, c) => (
+              <td
+                key={c}
+                width={`${Math.floor(100 / n)}%`}
+                valign="top"
+                style={{ paddingLeft: c === 0 ? 0 : gap / 2, paddingRight: c === n - 1 ? 0 : gap / 2 }}
+              >
+                {row[c] ?? null}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
 /** A call-to-action button: <Button href="/join">Become a member</Button>. */
 export function Button({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -166,10 +228,11 @@ export function Button({ href, children }: { href: string; children: ReactNode }
 
 /**
  * A sponsor row: logo on the left, name and what they gave on the right.
- * <Sponsor src="logo.png" alt="Acme logo" name="Acme" width="90">donated epoxy.</Sponsor>
+ * <Sponsor src="logo.png" alt="Acme logo" name="Acme" href="https://acme.com" width="90">donated epoxy.</Sponsor>
  * `width` (px, default 170) sizes the logo inside its 190 px column; use a smaller one for a square logo.
+ * `href` (optional) links the name to their site.
  */
-export function Sponsor({ src, alt = "", name, width = 170, children }: { src: string; alt?: string; name: string; width?: number | string; children?: ReactNode }) {
+export function Sponsor({ src, alt = "", name, href, width = 170, children }: { src: string; alt?: string; name: string; href?: string; width?: number | string; children?: ReactNode }) {
   return (
     <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={{ margin: "0 0 14px", borderCollapse: "collapse" }}>
       <tbody>
@@ -181,7 +244,11 @@ export function Sponsor({ src, alt = "", name, width = 170, children }: { src: s
             </div>
           </td>
           <td valign="middle" className="body" style={{ fontFamily: sans, color: body, fontSize: 15, lineHeight: "23px" }}>
-            <strong className="ink" style={{ color: ink }}>{name}</strong>
+            {href ? (
+              <a href={href} className="link" style={{ color: emerald, fontWeight: 700, textDecoration: "underline" }}>{name}</a>
+            ) : (
+              <strong className="ink" style={{ color: ink }}>{name}</strong>
+            )}
             <br />
             {children}
           </td>

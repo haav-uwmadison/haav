@@ -37,14 +37,16 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <a
         href="#main"
-        className="sr-only z-50 min-h-11 items-center rounded-md bg-zinc-900 px-4 py-2 text-sm focus:inline-flex text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-zinc-100 dark:text-zinc-900"
+        className="sr-only z-50 min-h-11 items-center rounded-lg bg-zinc-900 px-4 py-2 text-sm focus:inline-flex text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4 dark:bg-zinc-100 dark:text-zinc-900"
       >
         Skip to content
       </a>
+      {/* The brand board's emerald bar across the top of every page. */}
+      <div aria-hidden data-site-chrome className="h-1.5 bg-emerald-500" />
       <MarginArt />
       <div className="mx-auto flex min-h-full w-full max-w-2xl flex-1 flex-col px-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))]">
         <header data-site-chrome className="scroll-progress sticky top-0 z-30 flex items-center gap-3 border-b border-zinc-200/70 bg-white/80 py-3 backdrop-blur sm:gap-6 dark:border-zinc-800/70 dark:bg-zinc-950/80">
-          <Link href="/" className="-mx-2 inline-flex min-h-11 items-center px-2 font-semibold tracking-tight">Haav</Link>
+          <Link href="/" aria-label="Haav, home" className="-mx-2 inline-flex min-h-11 items-center px-2"><span className="wordmark text-xl">Haav</span></Link>
           <nav className="ml-auto flex items-center gap-x-2.5 sm:gap-x-6">
             <NavLinks />
           </nav>

@@ -5,7 +5,7 @@ import { INTERESTS } from "@/lib/sponsors";
 import { sendInquiry, type InquiryState } from "./actions";
 
 const field =
-  "user-invalid:border-red-500 user-invalid:focus-visible:ring-red-500/30 mt-1 w-full rounded-md border border-zinc-300 bg-white px-3 py-2.5 text-base outline-none placeholder:text-zinc-400 focus:border-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600/30 sm:py-2 sm:text-sm dark:border-zinc-700 dark:bg-zinc-900";
+  "user-invalid:border-red-500 user-invalid:focus-visible:ring-red-500/30 mt-1 w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 text-base outline-none placeholder:text-zinc-400 focus:border-emerald-600 focus-visible:ring-2 focus-visible:ring-emerald-600/30 sm:py-2 sm:text-sm dark:border-zinc-700 dark:bg-zinc-900";
 const spinner = "mr-2 inline-block size-3.5 animate-spin rounded-full border-2 border-current border-t-transparent align-[-2px] motion-reduce:animate-none";
 const label = "block text-sm font-medium";
 
@@ -62,7 +62,7 @@ export function InquiryForm() {
         <button
           type="submit"
           disabled={pending}
-          className="rounded-md bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-2.5 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400"
+          className="rounded-lg bg-zinc-900 px-5 py-3 text-sm font-medium text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto sm:py-2.5 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400"
         >
           {pending ? <><span aria-hidden className={spinner} />Sending…</> : "Talk to the team"}
         </button>

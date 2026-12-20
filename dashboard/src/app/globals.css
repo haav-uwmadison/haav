@@ -5,7 +5,7 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #18181b; /* Ink */
   /* shadcn/ui tokens (zinc), used by src/components/ui */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
@@ -46,6 +46,25 @@
   --color-ring: var(--ring);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-mark: var(--font-schibsted), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --radius-card: 14px;
+}
+
+/* Brand board (design.haav.build): the wordmark is Schibsted Grotesk Bold in capitals at +0.3em, the tagline and labels
+   the same face at +0.2em. The negative end margin takes back the tracking after the last letter, so the word sits flush. */
+@utility wordmark {
+  font-family: var(--font-mark);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  margin-right: -0.3em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+@utility tagline {
+  font-family: var(--font-mark);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .dark {
@@ -152,14 +171,18 @@ body {
   font-family: var(--font-sans), system-ui, sans-serif;
 }
 
-/* Margin schematics: src/app/(site)/margin-art.tsx draws them, margin-scenes.tsx holds the drawings. JS only sets
-   --p (page progress), --o<i> (scene opacity) and --k<i> (progress through scene i); everything else is here. */
+/* Margin schematics: src/app/(site)/margin-art.tsx draws them, margin-scenes.tsx and margin-sim-scenes.tsx hold the drawings.
+   JS only sets --p (page progress), --o<i> (scene opacity) and --k<i> (progress through scene i); each scene wires its own
+   --c (where it sits in the scroll), --o and --k inline, so the number of scenes is not fixed here. */
+/* Ink is the board's Zinc (#71717A), the accent its Emerald (#10B981); text in the accent uses Deep emerald, as links do. */
 .ma {
-  color: #64748b;
+  color: #71717a;
   --ma-acc: #10b981;
+  --ma-acc-text: #047857;
 }
 .dark .ma {
   color: #a1a1aa;
+  --ma-acc-text: #34d399;
 }
 .ma svg {
   position: absolute;
@@ -169,18 +192,14 @@ body {
   overflow: visible;
 }
 .ma-s {
-  opacity: calc(var(--o) * 0.6);
+  opacity: calc(var(--o) * 0.95);
   /* Each scene drifts slowly against the scroll, so the margins never sit still. */
   transform: translateY(calc((var(--c) - var(--p, 0)) * 140px));
 }
-.ma-s0 { --c: 0; --o: var(--o0, 1); --k: var(--k0, 0); }
-.ma-s1 { --c: 0.3333; --o: var(--o1, 0); --k: var(--k1, 0); }
-.ma-s2 { --c: 0.6667; --o: var(--o2, 0); --k: var(--k2, 0); }
-.ma-s3 { --c: 1; --o: var(--o3, 0); --k: var(--k3, 0); }
 .ma :is(path, circle, ellipse, rect, polygon) {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1;
+  stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -190,20 +209,45 @@ body {
   fill: currentColor;
   stroke: none;
   font-family: var(--font-geist-mono), ui-monospace, monospace;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
+.ma text.tacc { fill: var(--ma-acc-text); }
 /* Lines draw themselves in as their scene fades in (pathLength is 1), or with scene progress for .dk. */
 .ma .d { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--o)); }
-.ma .dk { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--k)); }
+/* .dk lines draw in over the first part of the reader's pass through the scene, so they are whole by its middle. */
+.ma .dk { stroke-dasharray: 1; stroke-dashoffset: calc(1 - min(1, var(--k) * 2.5)); }
+/* Charts: a hairline sweeps across the plot, and a dot rides the curve, as the reader scrolls through the scene. */
+.ma .ma-sweep { transform: translateX(calc(var(--k) * var(--sw))); stroke-width: 1; opacity: 0.9; }
+.ma .ma-rider { offset-rotate: 0deg; offset-distance: calc(var(--k) * 100%); }
+@supports not (offset-path: path("M0,0L1,1")) {
+  .ma .ma-rider { display: none; }
+}
+/* Scene rail along the outer edge: one tick per scene; the current one thickens and takes the accent colour. */
+.ma-rail {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.625rem;
+  transform: translateY(-50%);
+}
+.ma-rail i {
+  display: block;
+  width: calc(1px + var(--o) * 2px);
+  height: 1.5rem;
+  background: color-mix(in srgb, var(--ma-acc) calc(var(--o) * 100%), currentColor);
+  opacity: calc(0.25 + var(--o) * 0.65);
+}
 /* Savitsky scene: the hull rises onto plane (trim grows, wetted area shrinks) as the scene scrolls past. */
 .ma-trim { transform-origin: 60px 500px; transform: rotate(calc(var(--k) * -3deg - 1.5deg)); }
 .ma-untrim { transform-origin: 135px 470px; transform: rotate(calc(var(--k) * 3deg + 1.5deg)); }
-.ma-wet { transform-origin: 150px 520px; transform: scaleY(calc(1 - var(--k) * 0.45)); }
 @media (prefers-reduced-motion: reduce) {
   .ma-s { transform: none; }
   .ma-trim { transform: rotate(-3deg); }
   .ma-untrim { transform: rotate(3deg); }
-  .ma-wet { transform: none; }
+  .ma .ma-sweep { transform: translateX(calc(var(--sw) * 0.5)); }
+  .ma .ma-rider { display: none; }
 }
 
 /* Reading progress: a thin emerald line under the header fills as the page scrolls (browsers with scroll-driven animations). */
