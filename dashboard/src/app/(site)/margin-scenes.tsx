@@ -1,106 +1,12 @@
-import type { ReactNode, SVGProps } from "react";
+import { CENTERLINE, D, T, arrow, dim, f, line, polyline } from "./margin-draw";
+import { BodyPlan, CoolingRun, MotorMap, PowerChain, PropBlade, ResistanceStudy, WeightBalance } from "./margin-sim-scenes";
 
 // Blueprint-style schematics for the site's side margins. Every scene is drawn in a 300 x 900 box; margin-art.tsx
 // stacks them and fades between them as the page scrolls. Styling (ink colour, draw-in, trim) lives in globals.css
-// under `.ma`. Paths with class "d" draw themselves in as their scene fades in.
+// under `.ma`. This file holds the general-arrangement and assembly drawings; margin-sim-scenes.tsx holds the ones
+// drawn from the sim's model output. The two sides are paired: scene i on the left and on the right share a scroll position.
 
-const f = (n: number) => +n.toFixed(1);
-const D = (p: SVGProps<SVGPathElement>) => <path className="d" pathLength={1} {...p} />;
-const T = ({ x, y, a = "start", s = 8, children }: { x: number; y: number; a?: "start" | "middle" | "end"; s?: number; children: ReactNode }) => (
-  <text x={x} y={y} textAnchor={a} fontSize={s}>{children}</text>
-);
-
-const line = (x1: number, y1: number, x2: number, y2: number) => `M${f(x1)},${f(y1)}L${f(x2)},${f(y2)}`;
-function arrow(x1: number, y1: number, x2: number, y2: number, h = 5) {
-  const a = Math.atan2(y2 - y1, x2 - x1);
-  const p = (da: number) => `${f(x2 - h * Math.cos(a + da))},${f(y2 - h * Math.sin(a + da))}`;
-  return `${line(x1, y1, x2, y2)}M${p(0.4)}L${f(x2)},${f(y2)}L${p(-0.4)}`;
-}
-// Dimension line: arrowheads at both ends.
-function dim(x1: number, y1: number, x2: number, y2: number) {
-  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-  return arrow(mx, my, x2, y2) + arrow(mx, my, x1, y1);
-}
-const CENTERLINE = "10 3 2 3";
-
-// ---------- 1. Lines plan: hull form ----------
-
-function BodyPlan() {
-  const cx = 150, base = 650;
-  const deadrise = (s: number) => ((18 + (s > 5 ? (s - 5) * 7 : s * 0.5)) * Math.PI) / 180;
-  const beam = (s: number) => (s <= 5 ? 82 + s * 3.6 : 100 * Math.pow(Math.cos(((s - 5) / 5) * (Math.PI / 2)), 0.7) + 6);
-  const rise = (s: number) => (s > 6 ? (s - 6) ** 2 * 5 : 0);
-  // One half-section: keel -> chine -> sheer. Aft stations are drawn left of the centerline, forward ones right.
-  const half = (s: number, side: -1 | 1) => {
-    const b = beam(s), hc = b * Math.tan(deadrise(s)), depth = hc + 0.6 * b + 14, cy = base - rise(s);
-    const x = (k: number) => cx + side * k;
-    return {
-      d: `M${cx},${f(cy)}L${f(x(b))},${f(cy - hc)}Q${f(x(b * 1.03))},${f(cy - hc - (depth - hc) * 0.55)} ${f(x(b * 1.08))},${f(cy - depth)}`,
-      lx: x(b * 1.08), ly: cy - depth - 5,
-    };
-  };
-  const stations = Array.from({ length: 11 }, (_, s) => s);
-  const r = 46, b0 = (deadrise(0) * 180) / Math.PI;
-  const ruler = Array.from({ length: 59 }, (_, i) => line(16, 120 + i * 10, i % 5 === 0 ? 28 : 22, 120 + i * 10)).join("");
-  return (
-    <>
-      <T x={cx} y={112} a="middle" s={9}>BODY PLAN</T>
-      <T x={cx} y={126} a="middle" s={8}>DEADRISE β = {b0.toFixed(0)}° AT TRANSOM</T>
-      <D d={ruler} opacity={0.6} />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <g key={i}>
-          <D d={line(34, base - i * 34, 266, base - i * 34)} opacity={i === 0 ? 1 : 0.4} />
-          <T x={296} y={base - i * 34 - 3} a="end" s={8}>{i === 0 ? "BL" : `WL ${i}`}</T>
-        </g>
-      ))}
-      <path d={line(cx, 140, cx, base + 20)} strokeDasharray={CENTERLINE} opacity={0.7} />
-      {stations.map((s) => {
-        const sides: (-1 | 1)[] = s < 5 ? [-1] : s > 5 ? [1] : [-1, 1];
-        return sides.map((side) => {
-          const h = half(s, side);
-          return (
-            <g key={`${s}${side}`}>
-              <D d={h.d} />
-              {(s !== 5 || side === 1) && <T x={h.lx} y={h.ly} a="middle" s={8}>{s}</T>}
-            </g>
-          );
-        });
-      })}
-      <D d={`M${cx - r},${base}A${r},${r} 0 0 1 ${f(cx - r * Math.cos(deadrise(0)))},${f(base - r * Math.sin(deadrise(0)))}`} className="d acc" />
-      <T x={cx - r - 14} y={base - 8} s={9}>β</T>
-      <T x={cx - 8} y={base + 30} a="end" s={8}>AFT 0–5</T>
-      <T x={cx + 8} y={base + 30} s={8}>FWD 5–10</T>
-    </>
-  );
-}
-
-function SheerProfile() {
-  const x0 = 30, len = 240, y0 = 500;
-  const sx = (s: number) => x0 + (len * s) / 10;
-  const stations = Array.from({ length: 11 }, (_, s) => line(sx(s), y0 - 140, sx(s), y0 + 24)).join("");
-  return (
-    <>
-      <T x={x0} y={y0 - 178} s={9}>SHEER PROFILE</T>
-      <T x={x0} y={y0 - 164} s={8}>STATIONS 0–10, 1:10</T>
-      <D d={stations} opacity={0.35} />
-      {Array.from({ length: 11 }, (_, s) => <T key={s} x={sx(s)} y={y0 + 38} a="middle" s={8}>{s}</T>)}
-      <D d={`M${x0},${y0 - 80}C${x0 + 80},${y0 - 76} ${x0 + 170},${y0 - 86} ${x0 + len},${y0 - 130}`} />
-      <D d={`M${x0},${y0}L${x0 + 150},${y0}C${x0 + 200},${y0} ${x0 + 230},${y0 - 45} ${x0 + len},${y0 - 130}`} />
-      <D d={line(x0, y0 - 80, x0, y0)} />
-      <D d={`M${x0},${y0 - 30}C${x0 + 90},${y0 - 28} ${x0 + 180},${y0 - 52} ${x0 + len},${y0 - 130}`} opacity={0.6} />
-      <D d={`M${x0},${y0 - 14}C${x0 + 100},${y0 - 12} ${x0 + 190},${y0 - 26} ${x0 + len - 14},${y0 - 92}`} opacity={0.4} />
-      <path d={line(x0 - 10, y0 - 24, x0 + len + 10, y0 - 24)} strokeDasharray={CENTERLINE} opacity={0.7} />
-      <T x={x0 + len + 10} y={y0 - 28} a="end" s={8}>DWL</T>
-      <circle cx={sx(4.2)} cy={y0 - 44} r={5} className="acc" />
-      <path d={`M${sx(4.2) - 8},${y0 - 44}h16M${sx(4.2)},${y0 - 52}v16`} className="acc" />
-      <T x={sx(4.2)} y={y0 - 58} a="middle" s={8}>LCG</T>
-      <D d={dim(x0, y0 + 70, x0 + len, y0 + 70) + line(x0, y0 + 48, x0, y0 + 78) + line(x0 + len, y0 + 48, x0 + len, y0 + 78)} opacity={0.7} />
-      <T x={x0 + len / 2} y={y0 + 64} a="middle" s={8}>LOA 1219</T>
-    </>
-  );
-}
-
-// ---------- 2. Savitsky planing model ----------
+// ---------- Savitsky planing model ----------
 
 function PlaningFreeBody() {
   const wl = 500;
@@ -141,40 +47,7 @@ function PlaningFreeBody() {
   );
 }
 
-function WettedPlanform() {
-  const cx = 150, top = 190, bot = 520, half = 70;
-  const hull = `M${cx},${top}C${cx + 30},${top + 60} ${cx + half},${top + 130} ${cx + half},${top + 190}L${cx + half},${bot}L${cx - half},${bot}L${cx - half},${top + 190}C${cx - half},${top + 130} ${cx - 30},${top + 60} ${cx},${top}Z`;
-  return (
-    <>
-      <defs>
-        <pattern id="ma-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" strokeWidth="0.8" opacity="0.5" />
-        </pattern>
-      </defs>
-      <T x={cx} y={150} a="middle" s={9}>WETTED PLANFORM</T>
-      <T x={cx} y={164} a="middle" s={8}>WETTED LENGTH SHRINKS AS SPEED RISES</T>
-      <D d={hull} />
-      <g className="ma-wet">
-        <path d={`M${cx - half},${bot}L${cx - half},${bot - 140}L${cx},${bot - 190}L${cx + half},${bot - 140}L${cx + half},${bot}Z`} style={{ fill: "url(#ma-hatch)" }} className="acc" />
-      </g>
-      <path d={line(cx, top - 14, cx, bot + 20)} strokeDasharray={CENTERLINE} opacity={0.7} />
-      <T x={40} y={bot + 50} s={8}>b   BEAM AT CHINES</T>
-      <T x={40} y={bot + 64} s={8}>Lk  WETTED KEEL LENGTH</T>
-      <T x={40} y={bot + 78} s={8}>Lc  WETTED CHINE LENGTH</T>
-      <T x={40} y={bot + 92} s={8}>λ = (Lk + Lc) / 2b</T>
-      {/* resistance against speed: the hump, then planing */}
-      <D d={`${line(40, 780, 270, 780)}${line(40, 780, 40, 640)}`} opacity={0.7} />
-      <path d={`M40,776C80,770 95,665 130,655C170,646 210,690 270,705`} className="dk" pathLength={1} />
-      <T x={34} y={646} a="end" s={8}>R/W</T>
-      <T x={270} y={794} a="end" s={8}>SPEED</T>
-      <T x={130} y={647} a="middle" s={8}>HUMP</T>
-      <T x={250} y={697} a="middle" s={8}>PLANING</T>
-      <T x={cx} y={826} a="middle" s={7}>CLβ = CL0 − 0.0065 β CL0^0.6</T>
-    </>
-  );
-}
-
-// ---------- 3. General arrangement ----------
+// ---------- General arrangement ----------
 
 function PlanView() {
   const cx = 150, top = 190, bot = 640, half = 70;
@@ -339,7 +212,7 @@ function ProfileArrangement() {
   );
 }
 
-// ---------- 4. Exploded view ----------
+// ---------- Exploded views ----------
 // Isometric (axes 120 degrees apart), so a circle in any plane is an ellipse with semi-axes r*RX by r*RY.
 
 type Pt = [number, number];
@@ -347,7 +220,6 @@ const RX = 1.2247, RY = 0.7071;
 const U: Pt = [0.866, 0.5]; // the boat's length axis (iso x) on screen
 const iso = (x: number, y: number, z: number, ox: number, oy: number): Pt => [f(ox + (x - y) * 0.866), f(oy + (x + y) * 0.5 - z)];
 const poly = (pts: Pt[]) => `M${pts.map((p) => p.join(",")).join("L")}Z`;
-const polyline = (pts: Pt[]) => `M${pts.map((p) => p.join(",")).join("L")}`;
 const ell = (cx: number, cy: number, rx: number, ry: number, rot = 0) => {
   const a = (rot * Math.PI) / 180, dx = f(rx * Math.cos(a)), dy = f(rx * Math.sin(a));
   return `M${f(cx - dx)},${f(cy - dy)}a${f(rx)},${f(ry)} ${rot} 1 0 ${f(2 * dx)},${f(2 * dy)}a${f(rx)},${f(ry)} ${rot} 1 0 ${f(-2 * dx)},${f(-2 * dy)}`;
@@ -482,5 +354,5 @@ function ExplodedHull() {
   );
 }
 
-export const LEFT_SCENES = [BodyPlan, PlaningFreeBody, PlanView, ExplodedElectronics];
-export const RIGHT_SCENES = [SheerProfile, WettedPlanform, ProfileArrangement, ExplodedHull];
+export const LEFT_SCENES = [BodyPlan, ResistanceStudy, PlaningFreeBody, WeightBalance, PlanView, ExplodedElectronics];
+export const RIGHT_SCENES = [PowerChain, MotorMap, PropBlade, CoolingRun, ProfileArrangement, ExplodedHull];
