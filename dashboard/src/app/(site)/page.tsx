@@ -15,7 +15,6 @@ const section = "scroll-mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-80
 const cta = "inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-medium transition-colors sm:w-auto";
 const prose = "mt-4 text-pretty text-lg leading-relaxed text-zinc-700 dark:text-zinc-300";
 
-
 export default function Page() {
   return (
     <div className="space-y-12">
@@ -64,11 +63,6 @@ export default function Page() {
         </div>
       </section>
 
-      <section id="sponsors" className={section}>
-        <h2 className={h2}>Our sponsors</h2>
-        <SponsorList sponsors={SPONSORS} />
-      </section>
-
       <section id="strategy" className={section}>
         <h2 className={h2}>Our strategy</h2>
         <p className={prose}>
@@ -81,6 +75,11 @@ export default function Page() {
           and a fixed budget. We then designed the hull, motor and propeller together around those limits, choosing the
           combination that finishes the 2 mile course fastest without running the batteries flat or going over budget.
         </p>
+      </section>
+
+      <section id="sponsors" className={section}>
+        <h2 className={h2}>Our sponsors</h2>
+        <SponsorList sponsors={SPONSORS} />
       </section>
 
       <section id="progress" className={section}>
