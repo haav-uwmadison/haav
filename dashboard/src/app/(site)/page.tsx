@@ -21,7 +21,7 @@ export default function Page() {
     <div className="space-y-12">
       <section className="pt-8">
         <h1 id="hero-wordmark" className="wordmark text-5xl sm:text-6xl">Haav</h1>
-        <p className="tagline mt-5 text-[11px] leading-relaxed text-zinc-500 sm:text-xs">Highly Amphibious / Autonomous Vessel</p>
+        <p className="tagline mt-5 text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">Highly Amphibious / Autonomous Vessel</p>
         <figure className="mt-10">
         <div className="overflow-hidden rounded-card border border-zinc-200 bg-white dark:border-zinc-700">
           <Image
@@ -50,8 +50,11 @@ export default function Page() {
           The goal is a planing hull with a 30 pound added payload on a 2 mile long course.
         </p>
         <p className={prose}>
-          We are planning to participate in the PEP2027 Autonomous Uncrewed Division, a 2 mile point to point time
-          challenge.
+          We are planning to participate in the{" "}
+          <a href="https://pepworkforce.com" className="text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400">
+            PEP2027 Autonomous Uncrewed Division
+          </a>
+          , a 2 mile point to point time challenge.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link href="/join" className={`${cta} bg-zinc-900 text-white hover:bg-emerald-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400`}>
@@ -70,6 +73,10 @@ export default function Page() {
 
       <section id="progress" className={section}>
         <h2 className={h2}>Progress</h2>
+        <p className={prose}>
+          In December we 3D printed a mold, laid up our fiberglass hull in three layers of chopped strand mat and one of
+          woven glass, vacuum bagged it and pulled it out of the mold.
+        </p>
         <ProgressGallery photos={PROGRESS} />
       </section>
 

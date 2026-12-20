@@ -5,7 +5,6 @@ Nov 20: Mechanical and electrical design frozen. With the full BOM and the order
 Nov 20–Dec 20: Build the hull, composite parts and any custom-milled parts
 Jan 8: First float and tow test. With deadweight for the real weight, towed behind a motorized boat.
 Jan 8–30: Manufacture and assemble everything. With dry fits, electrical assembly out of the boat first, and debugging.
-Jan 8–30: Build likely spare parts, in parallel
 Jan 31: First nautical mile
 Feb 1–14: Slow drives on the water. Manual first and then with autonomy.
 Feb 15: Start increasing speed

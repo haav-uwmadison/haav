@@ -35,7 +35,6 @@ export const TIMELINE: readonly { when: string; date: string; label: string; det
     label: "Manufacture and assemble everything",
     detail: "With dry fits, electrical assembly out of the boat first, and debugging.",
   },
-  { when: "Jan 18–Feb 9", date: "2027-01-18", label: "Build likely spare parts, in parallel" },
   {
     when: "Feb 10",
     date: "2027-02-10",

@@ -3,6 +3,14 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.10 — 2026-12-20
+
+Home page: the Progress gallery opens with six photos from the December newsletter (layup test panels, the printed mold,
+layup prep at the Physical Sciences Lab, vacuum bagging, the thermal camera and the hull out of the mold, in
+`public/progress/`) and a line on the hull build. The PEP2027 Autonomous Uncrewed Division links to pepworkforce.com. The
+tagline under the hero wordmark is larger and darker so it reads as part of the wordmark. "Build likely spare parts, in
+parallel" is off the timeline.
+
 ## 0.8.9 — 2026-12-20
 
 Home page: the Progress section drops its intro line ("Our model boat floats…"), the "First nautical mile" milestone
