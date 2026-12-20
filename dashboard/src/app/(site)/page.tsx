@@ -48,9 +48,6 @@ export default function Page() {
           className="mt-4 h-auto w-48 max-w-full rounded bg-white p-2 sm:w-64"
         />
         <p className={prose}>
-          The goal is a planing hull with a 30 pound added payload on a 2 mile long course.
-        </p>
-        <p className={prose}>
           We are participating in the{" "}
           <a href="https://pepworkforce.com" className="text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400">
             PEP2027 Autonomous Uncrewed Division
