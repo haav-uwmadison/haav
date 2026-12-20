@@ -66,15 +66,31 @@ export default function Page() {
       <section id="strategy" className={section}>
         <h2 className={h2}>Our strategy</h2>
         <p className={prose}>
-          We treated Haav as a systems engineering problem from day one. The hull sets how much power it takes to get on
-          plane, the motor sets how much power we can deliver, and the battery sets how long we can keep delivering it.
-          Design any one of them on its own and the other two end up working against it.
+          We treated this project as a systems engineering problem from day one. The three primary components are the hull
+          shape and build, the motors and the batteries. The hull sets the power it takes to get on plane. On the other end,
+          the motor sets the power we can deliver. The battery sets how much power we can deliver at any given instant and
+          for how long, and it drives the weight. This system is very, very dynamic! :)
         </p>
         <p className={prose}>
-          So we started with the limits we couldn&apos;t change: three 30 Ah LFP batteries donated by Big Joe Forklifts,
-          and a fixed budget. We then designed the hull, motor and propeller together around those limits, choosing the
-          combination that finishes the 2 mile course fastest without running the batteries flat or going over budget.
+          Our main constraint quickly became our batteries, since we had no budget to buy any: three 30 Ah LFP batteries
+          donated by{" "}
+          <a href="https://www.bigjoeforklifts.com" className="text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400">
+            Big Joe Forklifts
+          </a>
+          ! We then designed the hull and motor around those limits, finding the optimum by
+          minimizing the time to run 2 miles on plane.
         </p>
+        <p className={prose}>
+          As we fabricate, we can adjust our target speed and completion time, and refine the second iteration of parts,
+          mainly the propellers, shafts, trim tabs and weight placement, to improve within our original bounds.
+        </p>
+        <p className={prose}>
+          This balance of finding optimizations early through simulation while iterating at each level is key to our
+          team&apos;s success. As Blake Scholl says:
+        </p>
+        <blockquote className="mt-4 text-lg leading-relaxed text-zinc-700 italic dark:text-zinc-300">
+          &ldquo;Don&apos;t design the hardware, design the algorithm for designing the hardware.&rdquo;
+        </blockquote>
       </section>
 
       <section id="sponsors" className={section}>

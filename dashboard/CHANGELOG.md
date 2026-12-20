@@ -3,6 +3,12 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.12 — 2026-12-20
+
+The home page's Our strategy section is rewritten in Marley's words: hull, motors and batteries as one system, the
+donated Big Joe batteries as the main constraint, iterating on props, shafts, trim tabs and weight placement as we
+fabricate, and a closing quote from Blake Scholl.
+
 ## 0.8.11 — 2026-12-20
 
 The HAAV wordmark now lives only in the site header, always shown. The home page drops its big hero wordmark (which showed
