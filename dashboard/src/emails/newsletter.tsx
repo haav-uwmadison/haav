@@ -197,10 +197,11 @@ export function Button({ href, children }: { href: string; children: ReactNode }
 
 /**
  * A sponsor row: logo on the left, name and what they gave on the right.
- * <Sponsor src="logo.png" alt="Acme logo" name="Acme" width="90">donated epoxy.</Sponsor>
+ * <Sponsor src="logo.png" alt="Acme logo" name="Acme" href="https://acme.com" width="90">donated epoxy.</Sponsor>
  * `width` (px, default 170) sizes the logo inside its 190 px column; use a smaller one for a square logo.
+ * `href` (optional) links the name to their site.
  */
-export function Sponsor({ src, alt = "", name, width = 170, children }: { src: string; alt?: string; name: string; width?: number | string; children?: ReactNode }) {
+export function Sponsor({ src, alt = "", name, href, width = 170, children }: { src: string; alt?: string; name: string; href?: string; width?: number | string; children?: ReactNode }) {
   return (
     <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={{ margin: "0 0 14px", borderCollapse: "collapse" }}>
       <tbody>
@@ -212,7 +213,11 @@ export function Sponsor({ src, alt = "", name, width = 170, children }: { src: s
             </div>
           </td>
           <td valign="middle" className="body" style={{ fontFamily: sans, color: body, fontSize: 15, lineHeight: "23px" }}>
-            <strong className="ink" style={{ color: ink }}>{name}</strong>
+            {href ? (
+              <a href={href} className="link" style={{ color: emerald, fontWeight: 700, textDecoration: "underline" }}>{name}</a>
+            ) : (
+              <strong className="ink" style={{ color: ink }}>{name}</strong>
+            )}
             <br />
             {children}
           </td>

@@ -81,7 +81,7 @@ function components(slug: string, assetBase: string, imageUrls: Record<string, s
     img: ({ src, ...p }: ComponentProps<"img">) => <Img {...p} src={image(typeof src === "string" ? src : "")} />,
     Figure: ({ src, ...p }: ComponentProps<typeof Figure>) => <Figure {...p} src={image(typeof src === "string" ? src : "")} />,
     // Capitalised on purpose: MDX leaves a hand-written lowercase <img> alone, so it would skip the path fix above.
-    Sponsor: ({ src, ...p }: ComponentProps<typeof Sponsor>) => <Sponsor {...p} src={image(typeof src === "string" ? src : "")} />,
+    Sponsor: ({ src, href, ...p }: ComponentProps<typeof Sponsor>) => <Sponsor {...p} src={image(typeof src === "string" ? src : "")} href={href && link(href)} />,
     Button: ({ href, children }: ComponentProps<typeof Button>) => <Button href={link(href)}>{children}</Button>,
     Grid,
   };
