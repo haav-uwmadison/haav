@@ -9,7 +9,9 @@ newsletters/
     hull.jpg              <- any images it uses, in the same folder
 ```
 
-To start one, copy `welcome/` and edit it. Folders that start with `_` or `.` are ignored.
+To start one, copy `_template/` (every usual section, with `TODO` where your text goes) to a new folder and edit it.
+Folders that start with `_` or `.` are ignored by /admin, so the template never shows up there; `welcome/` is a finished
+example.
 
 ## The file
 

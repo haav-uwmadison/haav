@@ -38,6 +38,28 @@ New `<Grid>` tag for newsletters: pictures side by side, two or three to a row, 
 row. `<Sponsor>` takes an optional `href` that links the name. The email header is redesigned: an emerald accent bar, a HAAV wordmark in wide-tracked Schibsted Grotesk capitals (Helvetica/Arial where web fonts don't load) above the tagline in matching small capitals, and a "Newsletter" label with the month on the right. The December newsletter (`newsletters/2026-12-19/`) is drafted: the hull mold and layup, phase by phase, with its
 photos in square grids. Fixed the spelling of Dave Elsmo's name in the kickoff newsletter. A brand board (wordmark, colour, type, usage) lives in `design/` at the repo root and is published at https://design.haav.build.
 
+## 0.8.5 — 2026-12-02
+
+New hero image at the top of the home page (and the handout): the current hull in CAD with the bulkheads and internals laid out.
+New "Hull simulation" section on the home page with the OpenFOAM speed-ramp video (`public/cfd/`, converted to H.264 MP4
+with a poster frame so it plays in every browser). Andrew Wolf is added to the team as Software lead. The hull design freeze moves to Dec 10 and now sits after the mechanical and electrical freeze on the
+timeline. Empty draft for this week's newsletter in `newsletters/2026-12-02/`.
+
+The hull simulation section now calls out that the video shows porpoising.
+
+Removed the description under the "First nautical mile" milestone on the timeline.
+
+Patrick Grunklee's bio drops "Was a" before his Northrop Grumman internship.
+
+Andrew Wolf's team card gets his full bio (AeroVironment, the Grainger Makerspace, FAA Part 107) and a LinkedIn link.
+
+New newsletter template, `newsletters/_template/`: the usual sections (headline, this week, progress, team news, sponsors,
+asks, upcoming dates, sign-off) with `TODO` where the text goes. Copy it to start a newsletter.
+
+The home page hero is now a photo of the finished fiberglass hull (`public/haav-hull-photo.webp`), replacing the CAD image; the handout still uses the CAD image.
+
+Removed the "Basic Spec" section (the spec chips) from the home page. "Become a member" now reads "Join the team" on the home page, the join page, its metadata and the 404 page.
+
 ## 0.8.4 — 2026-11-14
 
 Home page: new "Progress" section with five photos (the model boat floating, the build, and CAD of the hull session, top
