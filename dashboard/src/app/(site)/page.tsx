@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({ description: SITE_DESCRIPTION, 
 
 const h2 ="text-2xl font-semibold tracking-tight";
 const section = "scroll-mt-20 border-t border-zinc-200 pt-12 dark:border-zinc-800";
-const cta = "inline-flex min-h-11 items-center justify-center rounded-md px-5 text-sm font-medium transition-colors sm:w-auto";
+const cta = "inline-flex min-h-11 items-center justify-center rounded-lg px-5 text-sm font-medium transition-colors sm:w-auto";
 const prose = "mt-4 text-pretty text-lg leading-relaxed text-zinc-700 dark:text-zinc-300";
 
 
@@ -20,10 +20,10 @@ export default function Page() {
   return (
     <div className="space-y-12">
       <section className="pt-8">
-        <h1 className="text-5xl sm:text-6xl font-semibold tracking-tight">Haav</h1>
-        <p className="mt-3 font-mono text-sm text-zinc-500">Highly Amphibious / Autonomous Vessel</p>
+        <h1 className="wordmark text-5xl sm:text-6xl">Haav</h1>
+        <p className="tagline mt-5 text-[11px] leading-relaxed text-zinc-500 sm:text-xs">Highly Amphibious / Autonomous Vessel</p>
         <figure className="mt-10">
-        <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-700">
+        <div className="overflow-hidden rounded-card border border-zinc-200 bg-white dark:border-zinc-700">
           <Image
             src="/haav-hull.webp"
             alt="CAD rendering of the Haav hull, hybrid planing hull"
@@ -90,7 +90,7 @@ export default function Page() {
         <h2 className={h2}>Primary groups</h2>
         <ol className="mt-8 grid gap-3 sm:grid-cols-2">
           {GROUPS.map((g, i) => (
-            <li key={g} className="flex items-baseline gap-x-4 rounded-lg border border-zinc-200 px-4 py-3 transition-[border-color,transform] hover:border-emerald-600/60 motion-safe:hover:-translate-y-0.5 dark:border-zinc-800">
+            <li key={g} className="flex items-baseline gap-x-4 rounded-card border border-zinc-200 px-4 py-3 transition-colors hover:border-emerald-600/60 dark:border-zinc-800">
               <span className="shrink-0 font-mono text-sm tabular-nums text-emerald-700 dark:text-emerald-400">{String(i + 1).padStart(2, "0")}</span>
               <span className="text-lg leading-snug">{g}</span>
             </li>
@@ -107,7 +107,7 @@ export default function Page() {
 
       <section id="timeline" className={section}>
         <h2 className={h2}>Timeline</h2>
-        <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-zinc-500">
+        <p className="tagline mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 text-[11px] text-zinc-500">
           <span className="inline-flex items-center gap-2"><span aria-hidden className="size-3 rounded-full border-2 border-emerald-600 bg-emerald-600" />Milestone</span>
           <span className="inline-flex items-center gap-2"><span aria-hidden className="size-3 rounded-full border-2 border-emerald-600" />Phase</span>
         </p>
@@ -211,7 +211,7 @@ function SponsorList({ sponsors }: { sponsors: readonly Sponsor[] }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${s.name} (opens in a new tab)`}
-            className="flex w-full items-center justify-center rounded-lg bg-white py-1 transition-opacity hover:opacity-80"
+            className="flex w-full items-center justify-center rounded-card bg-white py-1 transition-opacity hover:opacity-80"
           >
             <Image
               src={s.logo.src}
@@ -236,7 +236,7 @@ function ProgressGallery({ photos }: { photos: readonly ProgressPhoto[] }) {
       {photos.map((p, i) => (
         <li key={p.src} className={i === 0 ? "sm:col-span-2" : undefined}>
           <figure>
-            <div className="overflow-hidden rounded-lg border border-zinc-200 bg-white shadow-sm dark:border-zinc-700">
+            <div className="overflow-hidden rounded-card border border-zinc-200 bg-white dark:border-zinc-700">
               <Image
                 src={p.src}
                 alt={p.alt}

@@ -9,13 +9,13 @@ export default function NotFound() {
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
       <Link
         href="/"
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-zinc-900 px-5 text-sm font-medium text-white hover:bg-emerald-700 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-zinc-900 px-5 text-sm font-medium text-white hover:bg-emerald-700 sm:w-auto dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-emerald-400"
       >
         Back to Haav
       </Link>
       <Link
         href="/join"
-        className="inline-flex min-h-11 w-full items-center justify-center rounded-md border border-zinc-300 px-5 text-sm font-medium hover:border-emerald-600 hover:text-emerald-700 sm:w-auto dark:border-zinc-700 dark:hover:text-emerald-400"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-300 px-5 text-sm font-medium hover:border-emerald-600 hover:text-emerald-700 sm:w-auto dark:border-zinc-700 dark:hover:text-emerald-400"
       >
         Become a member
       </Link>

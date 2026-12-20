@@ -3,6 +3,18 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.8 — 2026-12-20
+
+The website now follows the brand board (https://design.haav.build). The header and the home page hero set HAAV as the
+wordmark: Schibsted Grotesk Bold in capitals at +0.3em, with the tagline (and the timeline legend) in the same face at
++0.2em. An emerald bar runs across the top of every page. Cards and image frames take the board's 14px radius, buttons and
+fields 8px, and the drop shadows and hover lift are gone, so the page is flat colour and thin rules. The share image
+(`opengraph-image`) is redrawn as the board's dark tile, paper on Night with the emerald bar and no gradient, using the
+OFL-licensed Schibsted Grotesk Bold kept in `src/app/fonts/`. Ink is #18181B throughout, and the margin art uses the
+board's Zinc and Emerald. The favicon (`src/app/icon.svg`) drops the old boat-and-wave drawing for the board's dark tile: the H
+of the wordmark, outlined from Schibsted Grotesk Bold, in paper on Night under the emerald bar. The printable handout keeps its
+own look.
+
 ## 0.8.7 — 2026-12-20
 
 Home page side margins redrawn from the simulation site's (sim.haav.build) own model output. Six scenes per side, paired so
