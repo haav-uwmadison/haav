@@ -1,6 +1,7 @@
 // Photos for the "Progress" gallery on the home page, in the order shown. Files live in public/progress/.
-// The first one is shown full width, the rest in two columns. `width` and `height` are the file's pixel size.
-export type ProgressPhoto = { src: string; alt: string; caption: string; width: number; height: number };
+// The first one is shown full width, the rest in two columns cropped to 4:3. `width` and `height` are the file's pixel size;
+// `focus` (a CSS object-position, e.g. "50% 70%") moves the crop for a photo whose subject isn't centred.
+export type ProgressPhoto = { src: string; alt: string; caption: string; width: number; height: number; focus?: string };
 
 export const PROGRESS: readonly ProgressPhoto[] = [
   {

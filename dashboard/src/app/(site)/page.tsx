@@ -20,9 +20,10 @@ export default function Page() {
   return (
     <div className="space-y-12">
       <section className="pt-8">
-        <h1 id="hero-wordmark" className="wordmark text-5xl sm:text-6xl">Haav</h1>
-        <p className="tagline mt-5 text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">Highly Amphibious / Autonomous Vessel</p>
-        <figure className="mt-10">
+        <h1 className="tagline text-sm leading-relaxed text-zinc-700 sm:text-base dark:text-zinc-300">
+          <span className="sr-only">Haav: </span>Highly Amphibious / Autonomous Vessel
+        </h1>
+        <figure className="mt-6">
         <div className="overflow-hidden rounded-card border border-zinc-200 bg-white dark:border-zinc-700">
           <Image
             src="/haav-hull-photo.webp"
@@ -34,7 +35,7 @@ export default function Page() {
             className="h-auto w-full"
           />
         </div>
-        <figcaption className="mt-2 text-sm text-zinc-500">Our fiberglass hull, fresh out of the mold in December 2026.</figcaption>
+        <figcaption className="mt-2 text-sm text-zinc-500">Our fiberglass hull, fresh out of the mold.</figcaption>
         </figure>
         <p className="mt-10 text-xl leading-relaxed">
           We are a student team building an autonomous boat from the ground up at UW-Madison.
@@ -50,7 +51,7 @@ export default function Page() {
           The goal is a planing hull with a 30 pound added payload on a 2 mile long course.
         </p>
         <p className={prose}>
-          We are planning to participate in the{" "}
+          We are participating in the{" "}
           <a href="https://pepworkforce.com" className="text-emerald-700 underline underline-offset-4 hover:text-emerald-600 dark:text-emerald-400">
             PEP2027 Autonomous Uncrewed Division
           </a>
@@ -75,7 +76,7 @@ export default function Page() {
         <h2 className={h2}>Progress</h2>
         <p className={prose}>
           In December we 3D printed a mold, laid up our fiberglass hull in three layers of chopped strand mat and one of
-          woven glass, vacuum bagged it and pulled it out of the mold.
+          woven glass, and vacuum bagged it.
         </p>
         <ProgressGallery photos={PROGRESS} />
       </section>
@@ -83,12 +84,13 @@ export default function Page() {
       <section id="cfd" className={section}>
         <h2 className={h2}>Hull simulation</h2>
         <p className={prose}>
-          We simulate the hull in OpenFOAM before we build it. This run ramps the speed up to 30 mph and shows how the
-          hull trims and what it does to the water.
+          We test the hull in OpenFOAM, an open-source fluid dynamics solver. Here it accelerates to 30 mph: watch how it
+          settles into its trim and what it does to the water around it.
         </p>
         <p className="mt-5 rounded-lg border border-emerald-600/40 bg-emerald-50 p-4 leading-relaxed text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
-          <strong className="font-semibold">It shows porpoising:</strong> the hull rocking nose up and down as it speeds up.
-          Seeing it in simulation lets us catch it before anything is built.
+          <strong className="font-semibold">Watch for porpoising:</strong>{" "}
+          as the speed builds, the bow starts bobbing up
+          and down. It&apos;s a far easier problem to solve on a screen than on the water.
         </p>
         <figure className="mt-6">
           <video
@@ -255,7 +257,7 @@ function SponsorList({ sponsors }: { sponsors: readonly Sponsor[] }) {
   );
 }
 
-// The first photo is shown full width and the rest in two columns, each with a caption.
+// The first photo is shown full width and the rest in two columns, each cropped to 4:3 so the rows line up.
 function ProgressGallery({ photos }: { photos: readonly ProgressPhoto[] }) {
   return (
     <ul aria-label="Progress photos" className="mt-8 grid items-start gap-6 sm:grid-cols-2">
@@ -269,7 +271,8 @@ function ProgressGallery({ photos }: { photos: readonly ProgressPhoto[] }) {
                 width={p.width}
                 height={p.height}
                 sizes={i === 0 ? "(min-width: 672px) 624px, calc(100vw - 3rem)" : "(min-width: 672px) 300px, calc(100vw - 3rem)"}
-                className="h-auto w-full"
+                className={i === 0 ? "h-auto w-full" : "aspect-[4/3] w-full object-cover"}
+                style={i === 0 || !p.focus ? undefined : { objectPosition: p.focus }}
               />
             </div>
             <figcaption className="mt-2 text-sm text-zinc-500">{p.caption}</figcaption>

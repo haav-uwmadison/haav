@@ -3,6 +3,16 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.11 — 2026-12-20
+
+The HAAV wordmark now lives only in the site header, always shown. The home page drops its big hero wordmark (which showed
+through the see-through sticky header as you scrolled) and opens with the tagline, now the page's h1.
+
+The primary groups are now four: Hull and optimization, Mechanical, High voltage and propulsion, and Low voltage, firmware
+and software (Software folds into the last). The join form offers the same four. Progress photos after the first are cropped
+to 4:3 so the two-column rows line up, the Progress line ends at "vacuum bagged it", and the Hull simulation text is rewritten. The sticky header is solid instead of see-through, the hero caption
+is shorter, and the PEP2027 line says we are participating.
+
 ## 0.8.10 — 2026-12-20
 
 Home page: the Progress gallery opens with six photos from the December newsletter (layup test panels, the printed mold,
