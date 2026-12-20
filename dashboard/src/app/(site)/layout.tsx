@@ -1,7 +1,7 @@
+import Link from "next/link";
 import pkg from "../../../package.json";
 import { CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import { MarginArt } from "./margin-art";
-import { HeaderWordmark } from "./header-wordmark";
 import { NavLinks } from "./nav-links";
 
 // Structured data for search engines and AI answer engines: who we are and what the site is.
@@ -45,8 +45,8 @@ export default function SiteLayout({ children }: Readonly<{ children: React.Reac
       <div aria-hidden data-site-chrome className="h-1.5 bg-emerald-500" />
       <MarginArt />
       <div className="mx-auto flex min-h-full w-full max-w-2xl flex-1 flex-col px-[max(1.5rem,env(safe-area-inset-left))] pr-[max(1.5rem,env(safe-area-inset-right))]">
-        <header data-site-chrome className="scroll-progress sticky top-0 z-30 flex items-center gap-3 border-b border-zinc-200/70 bg-white/80 py-3 backdrop-blur sm:gap-6 dark:border-zinc-800/70 dark:bg-zinc-950/80">
-          <HeaderWordmark />
+        <header data-site-chrome className="scroll-progress sticky top-0 z-30 flex items-center gap-3 border-b border-zinc-200 bg-white py-3 sm:gap-6 dark:border-zinc-800 dark:bg-zinc-950">
+          <Link href="/" aria-label="Haav, home" className="-mx-2 inline-flex min-h-11 items-center px-2"><span className="wordmark text-xl">Haav</span></Link>
           <nav className="ml-auto flex items-center gap-x-2.5 sm:gap-x-6">
             <NavLinks />
           </nav>

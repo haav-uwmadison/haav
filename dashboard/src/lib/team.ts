@@ -52,5 +52,5 @@ export const ADVISORS = [
   },
 ] as const;
 
-// The primary groups, named for their leads. Also the areas a prospective member can say they want to join.
-export const GROUPS = ["Hull and optimization", "Structural and mechanical", "Electrical and power systems", "Embedded, firmware and low voltage", "Software"] as const;
+// The primary groups. Also the areas a prospective member can say they want to join.
+export const GROUPS = ["Hull and optimization", "Mechanical", "High voltage and propulsion", "Low voltage, firmware and software"] as const;
