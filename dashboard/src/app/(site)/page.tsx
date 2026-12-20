@@ -110,8 +110,8 @@ export default function Page() {
       <section id="cfd" className={section}>
         <h2 className={h2}>Hull simulation</h2>
         <p className={prose}>
-          Our hull in OpenFOAM, speeding up to 30 mph until it starts{" "}
-          <strong className="font-semibold text-emerald-700 dark:text-emerald-400">porpoising</strong>, its bow bobbing up and down.
+          Our hull in OpenFOAM, speeding up to 30 mph. Some{" "}
+          <strong className="font-semibold text-emerald-700 dark:text-emerald-400">porpoising</strong>&hellip;
         </p>
         <figure className="mt-6">
           <video

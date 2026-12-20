@@ -8,7 +8,7 @@ are kept — this folder versions independently of `cad/`, `optimization/`, and 
 The home page's Our strategy section is rewritten in Marley's words: hull, motors and batteries as one system, the
 donated Big Joe batteries as the main constraint, iterating on props, shafts, trim tabs and weight placement as we
 fabricate, and a closing quote from Blake Scholl.
-The Hull simulation intro and its porpoising callout are now one short sentence, with porpoising highlighted.
+The Hull simulation intro and its porpoising callout are now one short line ("Some porpoising…"), with porpoising highlighted.
 
 ## 0.8.11 — 2026-12-20
 
