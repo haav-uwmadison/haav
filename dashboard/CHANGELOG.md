@@ -14,6 +14,7 @@ to 4:3 so the two-column rows line up, the Progress line ends at "vacuum bagged 
 is shorter, and the PEP2027 line says we are participating. The "The goal is a planing hull…" line under the intro is gone.
 A new "Our strategy" section right under the intro explains the systems engineering approach: hull, motor and battery
 designed together around the donated Big Joe batteries and a fixed budget.
+The December newsletter gains a P.S. about how little a bigger budget would change the boat.
 
 ## 0.8.10 — 2026-12-20
 
