@@ -3,6 +3,12 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.13 — 2026-12-20
+
+Newsletter pictures now load from `haav.build/newsletter-images/…`, which proxies to the same Vercel Blob files, instead
+of a `vercel-storage.com` address. Images on the sending domain look less suspicious to Gmail and clear Resend's
+"host images on the sending domain" warning. Hashed file names, and so cache busting, are unchanged.
+
 ## 0.8.12 — 2026-12-20
 
 The home page's Our strategy section is rewritten in Marley's words: hull, motors and batteries as one system, the

@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
     "/admin/preview/[slug]": ["./newsletters/**/*"],
     "/newsletters/[slug]/[file]": ["./newsletters/**/*"],
   },
+  // Newsletter pictures live in Vercel Blob but are linked from haav.build, so the email's images sit on the sending
+  // domain (Gmail trusts that more). See src/lib/newsletter-images.ts.
+  rewrites: async () => [
+    { source: "/newsletter-images/:path*", destination: "https://k1w7gi94vdioxe3g.public.blob.vercel-storage.com/newsletters/:path*" },
+  ],
   // The sponsor form now lives at the bottom of the home page.
   redirects: async () => [
     { source: "/sponsors", destination: "/#contact", permanent: false },
