@@ -24,7 +24,8 @@
   .label.green { color: var(--e700); }
   .wm { font-family: var(--mark); font-weight: 700; letter-spacing: .3em; text-transform: uppercase; margin-right: -.3em; line-height: 1; }
   .tag { font-family: var(--mark); font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
-  .note { font-family: var(--mono); font-size: 12px; line-height: 18px; color: var(--muted); }
+  .note { font-size: 14px; line-height: 21px; color: var(--muted); }
+  .hex { display: block; font-family: var(--mono); font-size: 12px; line-height: 18px; color: var(--body); margin: 2px 0 6px; }
 
   header { display: flex; justify-content: space-between; align-items: flex-end; padding: 48px 0 28px; border-bottom: 1px solid var(--rule); }
   header .wm { font-size: 22px; }
@@ -41,7 +42,7 @@
   .tile .wm { font-size: 72px; }
   .tile .tag { font-size: 12px; margin-top: 18px; color: var(--muted); }
   .tile.dark .tag { color: #a1a1aa; }
-  .tile .corner { position: absolute; left: 40px; bottom: 22px; }
+  .tile .corner { position: absolute; left: 40px; bottom: 22px; font-size: 13px; }
   .tile.dark .corner { color: #71717a; }
 
   .specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
@@ -120,7 +121,7 @@
     </div>
     <div style="text-align:right">
       <div class="label green">Brand board</div>
-      <div class="note" style="margin-top:4px">v1 · December 2026</div>
+      <div class="note" style="margin-top:4px">Version 1, December 2026</div>
     </div>
   </header>
 
@@ -130,19 +131,19 @@
       <div class="tile light">
         <div class="wm">Haav</div>
         <div class="tag">Highly Amphibious / Autonomous Vessel</div>
-        <div class="corner note">Ink on paper</div>
+        <div class="corner note">For light backgrounds</div>
       </div>
       <div class="tile dark">
         <div class="wm">Haav</div>
         <div class="tag">Highly Amphibious / Autonomous Vessel</div>
-        <div class="corner note">Paper on night</div>
+        <div class="corner note">For dark backgrounds</div>
       </div>
     </div>
     <div class="specs">
-      <div class="spec"><span class="label">Typeface</span><b>Schibsted Grotesk Bold</b><span class="note">Designed in Oslo</span></div>
-      <div class="spec"><span class="label">Case</span><b>Always capitals</b><span class="note">HAAV, never Haav or haav</span></div>
-      <div class="spec"><span class="label">Tracking</span><b>+300 wordmark · +200 tagline</b><span class="note">letter-spacing 0.3em / 0.2em</span></div>
-      <div class="spec"><span class="label">Clear space</span><b>Height of the H</b><span class="note">on every side; min. 14px tall</span></div>
+      <div class="spec"><span class="label">Typeface</span><b>Schibsted Grotesk Bold</b><span class="note">A sturdy, friendly grotesk. Open source, so free to use anywhere.</span></div>
+      <div class="spec"><span class="label">Case</span><b>Always capitals</b><span class="note">Write it HAAV in the logo, never Haav or haav.</span></div>
+      <div class="spec"><span class="label">Letter spacing</span><b>Wide and even</b><span class="note">Spread the letters out: 0.3em for the wordmark, 0.2em for the tagline.</span></div>
+      <div class="spec"><span class="label">Clear space</span><b>One H of room</b><span class="note">Leave the height of the H empty on every side. Never smaller than 14px tall.</span></div>
     </div>
   </section>
 
@@ -154,19 +155,19 @@
       <div><div class="l">A</div><div class="w"><span>A</span>utonomous</div></div>
       <div><div class="l">V</div><div class="w"><span>V</span>essel</div></div>
     </div>
-    <p class="note" style="margin:16px 0 0">In running text, write "Haav". The all-caps form is the wordmark.</p>
+    <p class="note" style="margin:16px 0 0">In a sentence, write Haav. Only the wordmark itself is in capitals.</p>
   </section>
 
   <section>
     <div class="head"><span class="num">03</span><h2>Colour</h2></div>
     <div class="swatches">
-      <div class="sw wide"><div class="chip" style="background:var(--e500)"><span class="wm" style="font-size:28px;color:#fff">Haav</span></div><div class="meta"><b>Emerald</b><span class="note">#10B981 · the accent: bars, highlights, one per layout</span></div></div>
-      <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink</b><span class="note">#18181B · text, wordmark</span></div></div>
-      <div class="sw"><div class="chip" style="background:var(--night)"></div><div class="meta"><b>Night</b><span class="note">#0A0A0A · dark backgrounds</span></div></div>
-      <div class="sw"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>Paper</b><span class="note">#FFFFFF · light backgrounds</span></div></div>
-      <div class="sw"><div class="chip" style="background:var(--muted)"></div><div class="meta"><b>Zinc</b><span class="note">#71717A · captions, labels</span></div></div>
-      <div class="sw"><div class="chip" style="background:var(--e700)"></div><div class="meta"><b>Deep emerald</b><span class="note">#047857 · links on light</span></div></div>
-      <div class="sw"><div class="chip" style="background:var(--e400)"></div><div class="meta"><b>Light emerald</b><span class="note">#34D399 · links on dark</span></div></div>
+      <div class="sw wide"><div class="chip" style="background:var(--e500)"><span class="wm" style="font-size:28px;color:#fff">Haav</span></div><div class="meta"><b>Emerald</b><span class="hex">#10B981</span><span class="note">Our accent. Use it once per layout, like the bar at the top.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--ink)"></div><div class="meta"><b>Ink</b><span class="hex">#18181B</span><span class="note">Text, and the wordmark on light backgrounds.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--night)"></div><div class="meta"><b>Night</b><span class="hex">#0A0A0A</span><span class="note">Dark backgrounds.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--paper)"></div><div class="meta"><b>Paper</b><span class="hex">#FFFFFF</span><span class="note">Light backgrounds.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--muted)"></div><div class="meta"><b>Zinc</b><span class="hex">#71717A</span><span class="note">Captions and small labels.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--e700)"></div><div class="meta"><b>Deep emerald</b><span class="hex">#047857</span><span class="note">Links on light backgrounds.</span></div></div>
+      <div class="sw"><div class="chip" style="background:var(--e400)"></div><div class="meta"><b>Light emerald</b><span class="hex">#34D399</span><span class="note">Links on dark backgrounds.</span></div></div>
     </div>
   </section>
 
@@ -176,17 +177,17 @@
       <div class="type">
         <span class="label">Display · Schibsted Grotesk</span>
         <div class="big" style="font-family:var(--mark);font-weight:700;letter-spacing:.3em;text-transform:uppercase">Haav</div>
-        <div class="alpha" style="font-family:var(--mark);font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:12px">Wordmark · labels · section heads</div>
+        <div class="alpha">Used for the wordmark and small capital labels.</div>
       </div>
       <div class="type">
         <span class="label">Text · Geist</span>
         <div class="big" style="font-family:var(--sans);font-weight:600;letter-spacing:-.03em">Aa</div>
-        <div class="alpha">Headlines and body copy on the website and in the newsletter. Tight, plain, readable.</div>
+        <div class="alpha">Headlines and body text on the website and in the newsletter. Plain and easy to read.</div>
       </div>
       <div class="type">
         <span class="label">Data · Geist Mono</span>
         <div class="big" style="font-family:var(--mono);font-weight:400;letter-spacing:-.04em">0.71</div>
-        <div class="alpha" style="font-family:var(--mono);font-size:13px">Specs, numbers, part IDs, dates.<br /><span style="white-space:nowrap">4 ft · 1.5 gal · 20 lb</span></div>
+        <div class="alpha">Numbers, specs, part numbers and dates.<br /><span style="font-family:var(--mono);font-size:13px;white-space:nowrap">4 ft · 1.5 gal · 20 lb</span></div>
       </div>
     </div>
   </section>
@@ -231,7 +232,7 @@
 
   <footer>
     <span class="note">HAAV · UW–Madison · <a href="https://haav.build">haav.build</a></span>
-    <span class="note"><a href="brand-board.png">Download PNG</a></span>
+    <span class="note"><a href="brand-board.png">Download this page as an image</a></span>
   </footer>
 </div>
 </body>
