@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
 const mono = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-// The HAAV wordmark: Schibsted Grotesk (an Oslo-made grotesk) in wide-tracked capitals. Apple Mail and iOS load it from
+// The HAAV wordmark and header labels: Schibsted Grotesk (an Oslo-made grotesk) in tracked capitals. Apple Mail and iOS load it from
 // Google Fonts; Gmail and Outlook drop web fonts and fall back to Helvetica/Arial, which keep the same look.
 const wordmarkFontUrl = "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&display=swap";
 const wordmark = '"Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif';
@@ -83,12 +83,12 @@ export function NewsletterEmail({ preview, dateLabel, unsubscribeUrl, children }
                                 <a href={SITE_URL} className="ink" style={{ color: ink, fontFamily: wordmark, fontSize: 26, lineHeight: "30px", fontWeight: 700, letterSpacing: "0.3em", textDecoration: "none" }}>
                                   {SITE_NAME.toUpperCase()}
                                 </a>
-                                <div className="muted" style={{ marginTop: 4, color: muted, fontFamily: mono, fontSize: 11, lineHeight: "15px" }}>
+                                <div className="muted" style={{ marginTop: 6, color: muted, fontFamily: wordmark, fontSize: 10, lineHeight: "14px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                                   Highly Amphibious / Autonomous Vessel
                                 </div>
                               </td>
                               <td align="right" valign="middle" style={{ paddingLeft: 12, whiteSpace: "nowrap" }}>
-                                <div className="accent" style={{ color: emerald, fontFamily: mono, fontSize: 11, lineHeight: "15px", fontWeight: 600, letterSpacing: "0.12em", textTransform: "uppercase" }}>
+                                <div className="accent" style={{ color: emerald, fontFamily: wordmark, fontSize: 10, lineHeight: "14px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase" }}>
                                   Newsletter
                                 </div>
                                 {dateLabel && (
