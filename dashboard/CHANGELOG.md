@@ -3,6 +3,12 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.6 — 2026-12-20
+
+New `<Grid>` tag for newsletters: pictures side by side, two or three to a row, instead of one full-width picture per
+row. The December newsletter (`newsletters/2026-12-19/`) is drafted: the hull mold and layup, phase by phase, with its
+photos in square grids. Fixed the spelling of Dave Elsmo's name in the kickoff newsletter.
+
 ## 0.8.4 — 2026-11-14
 
 Home page: new "Progress" section with five photos (the model boat floating, the build, and CAD of the hull session, top

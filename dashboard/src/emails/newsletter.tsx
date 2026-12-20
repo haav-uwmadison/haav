@@ -1,7 +1,7 @@
 // The Haav newsletter email: the layout plus the pieces newsletters/*/newsletter.mdx can use. Email clients ignore most
 // modern CSS, so this is table layout with inline styles (the dark-mode block at the top is the one exception).
 // Colors and type follow the website: zinc text, emerald links, a monospace tagline.
-import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Children, isValidElement, type ComponentProps, type CSSProperties, type ReactNode } from "react";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const sans = '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif';
@@ -146,6 +146,37 @@ export function Figure({ caption, ...img }: ComponentProps<"img"> & { caption?: 
         <div className="muted" style={{ marginTop: 8, color: muted, fontSize: 13, lineHeight: "18px", fontFamily: sans }}>{caption}</div>
       )}
     </div>
+  );
+}
+
+/**
+ * Pictures side by side instead of one per row: <Grid><Figure ... /><Figure ... /></Grid>. `columns` is 2 (default) or 3.
+ * Email clients can't crop with CSS, so give a grid square (or same-shaped) pictures to keep the rows even.
+ */
+export function Grid({ columns = 2, children }: { columns?: number | string; children?: ReactNode }) {
+  const n = Math.min(Math.max(Number(columns) || 2, 2), 3);
+  const items = Children.toArray(children).filter(isValidElement);
+  const rows = Array.from({ length: Math.ceil(items.length / n) }, (_, r) => items.slice(r * n, r * n + n));
+  const gap = 12;
+  return (
+    <table role="presentation" width="100%" cellPadding={0} cellSpacing={0} style={{ margin: "0 0 4px", borderCollapse: "collapse", tableLayout: "fixed" }}>
+      <tbody>
+        {rows.map((row, r) => (
+          <tr key={r}>
+            {Array.from({ length: n }, (_, c) => (
+              <td
+                key={c}
+                width={`${Math.floor(100 / n)}%`}
+                valign="top"
+                style={{ paddingLeft: c === 0 ? 0 : gap / 2, paddingRight: c === n - 1 ? 0 : gap / 2 }}
+              >
+                {row[c] ?? null}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 
