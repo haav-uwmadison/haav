@@ -110,13 +110,8 @@ export default function Page() {
       <section id="cfd" className={section}>
         <h2 className={h2}>Hull simulation</h2>
         <p className={prose}>
-          We test the hull in OpenFOAM, an open-source fluid dynamics solver. Here it accelerates to 30 mph: watch how it
-          settles into its trim and what it does to the water around it.
-        </p>
-        <p className="mt-5 rounded-lg border border-emerald-600/40 bg-emerald-50 p-4 leading-relaxed text-emerald-900 dark:bg-emerald-950 dark:text-emerald-100">
-          <strong className="font-semibold">Watch for porpoising:</strong>{" "}
-          as the speed builds, the bow starts bobbing up
-          and down. It&apos;s a far easier problem to solve on a screen than on the water.
+          Our hull in OpenFOAM, speeding up to 30 mph until it starts{" "}
+          <strong className="font-semibold text-emerald-700 dark:text-emerald-400">porpoising</strong>, its bow bobbing up and down.
         </p>
         <figure className="mt-6">
           <video
