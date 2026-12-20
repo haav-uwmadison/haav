@@ -9,7 +9,7 @@ Home page: the Progress gallery opens with six photos from the December newslett
 layup prep at the Physical Sciences Lab, vacuum bagging, the thermal camera and the hull out of the mold, in
 `public/progress/`) and a line on the hull build. The PEP2027 Autonomous Uncrewed Division links to pepworkforce.com. The
 tagline under the hero wordmark is larger and darker so it reads as part of the wordmark. "Build likely spare parts, in
-parallel" is off the timeline.
+parallel" is off the timeline. The UW–Madison Physical Sciences Lab joins the sponsor logos (`public/psl-logo.png`).
 
 ## 0.8.9 — 2026-12-20
 

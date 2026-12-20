@@ -18,6 +18,12 @@ export const SPONSORS: readonly Sponsor[] = [
     logo: { src: "/grainger-edil-logo.png", width: 1083, height: 218 },
   },
   {
+    name: "UW–Madison Physical Sciences Lab",
+    url: "https://uwpsl.wisc.edu",
+    width: 180,
+    logo: { src: "/psl-logo.png", width: 283, height: 237 },
+  },
+  {
     name: "Hoofers Sailing Club",
     url: "https://www.hoofers.org/",
     width: 448,
