@@ -3,6 +3,11 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.9 — 2026-12-20
+
+Home page: the Progress section drops its intro line ("Our model boat floats…"), the "First nautical mile" milestone
+drops its description, and "Slow drives on the water" now reads "Manual first and then with autonomy."
+
 ## 0.8.8 — 2026-12-20
 
 The website now follows the brand board (https://design.haav.build). The header and the home page hero set HAAV as the

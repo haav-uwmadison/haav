@@ -40,14 +40,12 @@ export const TIMELINE: readonly { when: string; date: string; label: string; det
     when: "Feb 10",
     date: "2027-02-10",
     label: "First nautical mile",
-    detail:
-      "It's the first time everything is powered on in the hull, with the first motor and propeller spin in the air and the first propulsion and navigation test commanded by the autonomous pipeline.",
   },
   {
     when: "Feb 11–24",
     date: "2027-02-11",
     label: "Slow drives on the water",
-    detail: "Manual first and then adding autonomy.",
+    detail: "Manual first and then with autonomy.",
   },
   { when: "Feb 25", date: "2027-02-25", label: "Start increasing speed" },
   { when: "Until April", date: "2027-02-25", label: "Testing / Tuning" },

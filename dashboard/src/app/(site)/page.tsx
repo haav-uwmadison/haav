@@ -82,7 +82,6 @@ export default function Page() {
 
       <section id="progress" className={section}>
         <h2 className={h2}>Progress</h2>
-        <p className={prose}>Our model boat floats, and the full design is taking shape in CAD.</p>
         <ProgressGallery photos={PROGRESS} />
       </section>
 
