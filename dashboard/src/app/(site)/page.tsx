@@ -69,6 +69,20 @@ export default function Page() {
         <SponsorList sponsors={SPONSORS} />
       </section>
 
+      <section id="strategy" className={section}>
+        <h2 className={h2}>Our strategy</h2>
+        <p className={prose}>
+          We treated Haav as a systems engineering problem from day one. The hull sets how much power it takes to get on
+          plane, the motor sets how much power we can deliver, and the battery sets how long we can keep delivering it.
+          Design any one of them on its own and the other two end up working against it.
+        </p>
+        <p className={prose}>
+          So we started with the limits we couldn&apos;t change: three 30 Ah LFP batteries donated by Big Joe Forklifts,
+          and a fixed budget. We then designed the hull, motor and propeller together around those limits, choosing the
+          combination that finishes the 2 mile course fastest without running the batteries flat or going over budget.
+        </p>
+      </section>
+
       <section id="progress" className={section}>
         <h2 className={h2}>Progress</h2>
         <p className={prose}>
