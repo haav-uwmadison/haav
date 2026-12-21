@@ -3,6 +3,13 @@
 See [`../docs/VERSIONING.md`](../docs/VERSIONING.md) for how this file and `package.json`'s `version`
 are kept — this folder versions independently of `cad/`, `optimization/`, and `docs/`.
 
+## 0.8.14 — 2026-12-20
+
+Added Vercel Web Analytics (`@vercel/analytics`, one `<Analytics />` in the root layout) so we can see visitors and page views
+over time. It sets no cookies and stores no personal data, and it tracks client-side navigation. Nothing is recorded until
+Web Analytics is switched on for the project in the Vercel dashboard (Project → Analytics → Enable); then the numbers show
+on that same Analytics tab.
+
 ## 0.8.13 — 2026-12-20
 
 Newsletter pictures now load from `haav.build/newsletter-images/…`, which proxies to the same Vercel Blob files, instead
